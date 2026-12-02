@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ইশরাক হোসেন মিরাজ | Eshrak Hossan Miraz - Portfolio & Bio</title>
+    <title>ইশরাক হোসেন মিরাজ | Eshrak Hossan Miraz</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Hind Siliguri & Plus Jakarta Sans -->
@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -24,295 +24,305 @@
                     },
                     colors: {
                         darkBg: '#070b14',
-                        cardBg: 'rgba(15, 23, 42, 0.65)',
-                        accentEmerald: '#10b981',
-                        accentCyan: '#06b6d4',
-                        accentGold: '#f59e0b',
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 5s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
+                        cardBg: '#0f172a',
+                        accent: '#10b981',
+                        accentHover: '#059669',
                     }
                 }
             }
         }
     </script>
-
     <style>
         body {
             background-color: #070b14;
-            color: #f1f5f9;
+            color: #f8fafc;
             overflow-x: hidden;
         }
-        /* Glassmorphism Utility */
         .glass-card {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
         }
-        .glass-card:hover {
-            border-color: rgba(16, 185, 129, 0.35);
-            box-shadow: 0 15px 35px -10px rgba(16, 185, 129, 0.15);
+        .glass-nav {
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
-        /* Gradient Text */
-        .text-gradient {
-            background: linear-gradient(135deg, #34d399 0%, #22d3ee 50%, #fbbf24 100%);
+        .gradient-text {
+            background: linear-gradient(135deg, #34d399 0%, #3b82f6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        .glow-effect {
+            box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
+        }
+        /* Admin elements hidden by default for visitors */
+        .admin-only {
+            display: none !important;
+        }
+        body.is-admin .admin-only {
+            display: inline-flex !important;
+        }
+        body.is-admin .admin-only-block {
+            display: block !important;
+        }
         /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #070b14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #10b981;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #070b14; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
     </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 relative">
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
 
-    <!-- Ambient Background Glows -->
-    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-[120px] animate-pulse-slow"></div>
-        <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-cyan-500/15 rounded-full blur-[130px] animate-pulse-slow"></div>
-        <div class="absolute -bottom-32 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px]"></div>
+    <!-- Background Ambient Glow -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[10%] right-[-5%] w-96 h-96 bg-blue-600/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Admin Top Status Bar (Only visible when logged in) -->
+    <div id="adminBanner" class="admin-only w-full bg-emerald-600/90 text-white text-xs py-1.5 px-4 justify-between items-center backdrop-blur-md">
+        <span class="font-medium flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved"></i> অ্যাডমিন মোড চালু আছে (Miraz2039)
+        </span>
+        <button onclick="logoutAdmin()" class="bg-slate-900/60 hover:bg-slate-900 px-3 py-0.5 rounded text-xs font-semibold transition">
+            লগআউট
+        </button>
     </div>
 
     <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 glass-card border-b border-white/5">
+    <nav class="sticky top-0 z-40 glass-nav">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand / Name -->
+            <div class="flex items-center justify-between h-16">
                 <a href="#" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-en font-extrabold text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-blue-500 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-105 transition">
                         M
                     </div>
                     <div>
-                        <span class="font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">মিরাজ</span>
-                        <span class="text-[11px] font-en text-emerald-400 tracking-wider uppercase">SMMGROWBD</span>
+                        <span class="font-bold text-lg tracking-tight text-white block leading-none">মিরাজ</span>
+                        <span class="text-[11px] text-emerald-400 font-en tracking-wider uppercase">SMMGROWBD</span>
                     </div>
                 </a>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-                    <a href="#about" class="hover:text-emerald-400 transition-colors">আমার সম্পর্কে</a>
-                    <a href="#ventures" class="hover:text-emerald-400 transition-colors">আমার প্রতিষ্ঠান</a>
-                    <a href="#favorites" class="hover:text-emerald-400 transition-colors">পছন্দ ও আগ্রহ</a>
-                    <a href="#contact" class="hover:text-emerald-400 transition-colors">যোগাযোগ</a>
-                </nav>
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-emerald-400 transition">আমার সম্পর্কে</a>
+                    <a href="#ventures" class="hover:text-emerald-400 transition">আমার প্রতিষ্ঠান</a>
+                    <a href="#favorites" class="hover:text-emerald-400 transition">পছন্দ ও শখ</a>
+                    <a href="#contact" class="hover:text-emerald-400 transition">যোগাযোগ</a>
+                </div>
 
-                <!-- Action Button: Quick Update Mode -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="openUpdateModal()" class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-semibold transition-all active:scale-95">
+                <!-- Admin Edit Button (Hidden for general visitors) -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openEditModal()" class="admin-only items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-medium transition cursor-pointer">
                         <i class="fa-solid fa-pen-to-square"></i>
-                        <span>তথ্য যোগ / আপডেট</span>
+                        <span>তথ্য আপডেট</span>
                     </button>
                 </div>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- Main Content Container -->
-    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 space-y-20 sm:space-y-28">
+    <!-- Hero Section -->
+    <section class="relative pt-14 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Profile Card / Image -->
+            <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                <div class="relative group w-72 sm:w-80">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-blue-600 rounded-3xl blur opacity-30 group-hover:opacity-50 transition duration-500"></div>
+                    <div class="relative glass-card rounded-3xl p-4 glow-effect">
+                        <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-slate-800 border border-slate-700/50">
+                            <img id="displayProfileImg" 
+                                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                                 alt="ইশরাক হোসেন মিরাজ - Eshrak Hossan Miraz" 
+                                 class="w-full h-full object-cover object-center transition duration-500 group-hover:scale-105">
+                            
+                            <!-- Change Photo Button (Admin Only) -->
+                            <label for="quickPhotoUpload" class="admin-only absolute top-3 right-3 bg-slate-900/85 hover:bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full cursor-pointer backdrop-blur-md border border-white/10 items-center gap-1.5 transition shadow-lg">
+                                <i class="fa-solid fa-camera"></i> ছবি বদলান
+                            </label>
+                            <input type="file" id="quickPhotoUpload" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
 
-        <!-- HERO SECTION -->
-        <section class="pt-4 sm:pt-10 flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-14">
-            <!-- Left Text Content -->
-            <div class="w-full lg:w-3/5 text-center lg:text-left space-y-6">
-                <!-- Location & Status Badge -->
-                <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-white/10 text-xs sm:text-sm text-slate-300">
-                    <span class="flex h-2 w-2 relative">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                    </span>
-                    <span>ফেনী, বাংলাদেশ (Feni, Bangladesh)</span>
-                    <span class="text-slate-600">•</span>
-                    <span class="text-cyan-400 font-en font-medium">Owner @ SMMGROWBD</span>
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-4 pt-12">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 id="cardNameDisplay" class="font-bold text-white text-lg">ইশরাক হোসেন মিরাজ</h3>
+                                        <p class="text-xs text-emerald-400 font-en">Owner, SMMGROWBD</p>
+                                    </div>
+                                    <span class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400" title="Verified Entrepreneur">
+                                        <i class="fa-solid fa-check text-xs"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Text -->
+            <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/70 text-xs sm:text-sm text-slate-300 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="displayLocationBadge">ফেনী, বাংলাদেশ (Feni, Bangladesh)</span>
+                    <span class="text-slate-600">|</span>
+                    <span class="text-emerald-400 font-en font-medium">Owner @ SMMGROWBD</span>
                 </div>
 
-                <!-- Main Headline -->
-                <div class="space-y-2">
-                    <p class="text-emerald-400 font-medium text-base sm:text-lg">আসসালামু আলাইকুম, আমি</p>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-                        ইশরাক হোসেন <span class="text-gradient">মিরাজ</span>
-                    </h1>
-                    <p class="font-en text-lg sm:text-xl font-semibold text-slate-300 tracking-wide">
-                        Eshrak Hossan Miraz
-                    </p>
-                </div>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.2] mb-3">
+                    আসসালামু আলাইকুম, আমি <br>
+                    <span id="displayBnName" class="gradient-text">ইশরাক হোসেন মিরাজ</span>
+                </h1>
+                
+                <p id="displayEnName" class="text-lg sm:text-2xl font-en font-semibold text-slate-400 mb-5">
+                    Eshrak Hossan Miraz
+                </p>
 
-                <!-- Tagline Pills -->
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
-                    <span class="px-3.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs sm:text-sm font-en font-medium">
-                        <i class="fa-solid fa-crown mr-1.5 text-amber-400"></i>Owner of SMMGROWBD
+                <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 mb-6">
+                    <span class="px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-crown mr-1.5"></i>Owner of SMMGROWBD
                     </span>
-                    <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-en font-medium">
-                        <i class="fa-solid fa-chart-line mr-1.5"></i>SMM Entrepreneur
+                    <span class="px-3 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-rocket mr-1.5"></i>SMM Entrepreneur
                     </span>
-                    <span class="px-3.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs sm:text-sm font-en font-medium">
+                    <span class="px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs sm:text-sm font-medium">
                         <i class="fa-solid fa-futbol mr-1.5"></i>Football & Tech Enthusiast
                     </span>
                 </div>
 
-                <!-- Short Hero Bio -->
-                <p id="hero-bio-text" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                    ফেনী থেকে পরিচালিত একজন তরুণ ডিজিটাল উদ্যোক্তা এবং <span class="text-cyan-400 font-en font-semibold">SMMGROWBD (smmgrowbd.com)</span>-এর প্রতিষ্ঠাতা ও স্বত্বাধিকারী। ডিজিটাল সোশ্যাল মিডিয়া মার্কেটিং, ব্র্যান্ড গ্রোথ এবং আধুনিক প্রযুক্তির মাধ্যমে অনলাইন সেবা প্রদানে কাজ করে যাচ্ছি।
+                <p id="displayTagline" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                    ফেনী থেকে পরিচালিত একজন তরুণ ডিজিটাল উদ্যোক্তা এবং <strong class="text-white font-en">SMMGROWBD (smmgrowbd.com)</strong>-এর প্রতিষ্ঠাতা ও স্বত্বাধিকারী। ডিজিটাল সোশ্যাল মিডিয়া মার্কেটিং, ব্র্যান্ড গ্রোথ এবং আধুনিক প্রযুক্তির মাধ্যমে অনলাইন সেবা প্রদানে কাজ করে যাচ্ছি।
                 </p>
 
-                <!-- CTA Buttons -->
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
-                    <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-globe text-base"></i>
-                        <span class="font-en">Visit smmgrowbd.com</span>
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                    <a id="heroSiteLink" href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" 
+                       class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm sm:text-base transition shadow-lg shadow-emerald-500/25 flex items-center gap-2">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Visit smmgrowbd.com</span>
                     </a>
-                    <a href="#ventures" class="px-6 py-3 rounded-xl glass-card hover:bg-white/10 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                    <a href="#about" 
+                       class="px-6 py-3.5 rounded-xl glass-card hover:bg-slate-800/80 text-white font-medium text-sm sm:text-base transition flex items-center gap-2">
                         <span>বিস্তারিত দেখুন</span>
-                        <i class="fa-solid fa-arrow-down text-xs text-emerald-400"></i>
+                        <i class="fa-solid fa-arrow-down text-xs text-slate-400"></i>
                     </a>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Right Profile Image with Stylish Frame & Fallback Uploader -->
-            <div class="w-full lg:w-2/5 flex justify-center">
-                <div class="relative group animate-float">
-                    <!-- Outer Glowing Ring -->
-                    <div class="absolute -inset-1.5 bg-gradient-to-tr from-emerald-500 via-cyan-400 to-amber-400 rounded-[2rem] blur-md opacity-70 group-hover:opacity-100 transition duration-500"></div>
-                    
-                    <!-- Image Container -->
-                    <div class="relative w-72 h-80 sm:w-80 sm:h-96 rounded-[1.85rem] overflow-hidden bg-slate-900 border-2 border-white/15 shadow-2xl">
-                        <img 
-                            id="profile-photo-img"
-                            src="1000072787.jpg" 
-                            alt="ইশরাক হোসেন মিরাজ - Eshrak Hossan Miraz" 
-                            style="object-fit: cover; object-position: top center;"
-                            class="w-full h-full group-hover:scale-105 transition-transform duration-700"
-                            onerror="handleImageFallback(this)"
-                        >
-                        
-                        <!-- Quick Photo Upload / Change Trigger (Helpful if preview blocks local image path) -->
-                        <label for="photo-upload-input" title="ছবি পরিবর্তন বা আপলোড করুন" class="cursor-pointer absolute top-3.5 right-3.5 px-3 py-1.5 rounded-xl bg-slate-950/75 hover:bg-emerald-500 text-white hover:text-slate-950 border border-white/15 backdrop-blur-md text-xs font-medium flex items-center gap-1.5 transition-all shadow-lg z-20">
-                            <i class="fa-solid fa-camera"></i>
-                            <span>ছবি বদলান</span>
-                        </label>
-                        <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-slate-800 pb-6">
+                <div>
+                    <span class="text-emerald-400 font-en text-xs font-bold uppercase tracking-widest block mb-1">— আমার সম্পর্কে (About Me)</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">ডিজিটাল মার্কেটিং ও অনলাইন উদ্যোক্তা হিসেবে আমার পথচলা</h2>
+                </div>
+            </div>
 
-                        <!-- Fallback Notice Banner (Shown only if relative image fails in sandbox preview) -->
-                        <div id="photo-fallback-banner" class="hidden absolute inset-x-3 top-14 p-2.5 rounded-xl bg-amber-500/90 text-slate-950 text-xs font-semibold text-center backdrop-blur-md shadow-lg z-20">
-                            প্রিভিউতে ছবি দেখা না গেলে উপরের <strong>"ছবি বদলান"</strong> বাটনে ক্লিক করে গ্যালারি থেকে ছবিটি সিলেক্ট করুন।
-                        </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="md:col-span-2 space-y-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+                    <p id="displayBio1">
+                        আমি <strong class="text-white">ইশরাক হোসেন মিরাজ</strong>, বাংলাদেশের ফেনী জেলার একজন তরুণ অনলাইন উদ্যোক্তা। বর্তমানে আমি <strong class="text-emerald-400 font-en">SMMGROWBD (smmgrowbd.com)</strong>-এর প্রতিষ্ঠাতা ও স্বত্বাধিকারী (Owner) হিসেবে কাজ করছি।
+                    </p>
+                    <p id="displayBio2">
+                        আমার প্ল্যাটফর্মের মাধ্যমে ব্যক্তি, ব্র্যান্ড এবং ব্যবসায়িক প্রতিষ্ঠানগুলোর জন্য নির্ভরযোগ্য সোশ্যাল মিডিয়া মার্কেটিং, ডিজিটাল ব্র্যান্ড গ্রোথ এবং Meta Verified ব্লু ব্যাজ ভেরিফিকেশন সেবা প্রদান করা হয়। কাজের পাশাপাশি খেলাধুলা, সাহিত্য, সংগীত ও আধুনিক প্রযুক্তির প্রতি আমার গভীর আগ্রহ রয়েছে।
+                    </p>
+                </div>
 
-                        <!-- Subtle Bottom Gradient Overlay -->
-                        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent flex items-end p-5">
-                            <div class="w-full flex items-center justify-between">
-                                <div>
-                                    <p class="text-white font-bold text-base leading-tight">ইশরাক হোসেন মিরাজ</p>
-                                    <p class="text-emerald-400 font-en text-xs font-medium">Owner, SMMGROWBD</p>
-                                </div>
-                                <span class="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 backdrop-blur-md">
-                                    <i class="fa-solid fa-check text-sm"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Floating Badge: Owner Badge -->
-                    <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl glass-card border border-cyan-400/30 absolute -bottom-4 -left-6 shadow-xl">
-                        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
-                            <i class="fa-solid fa-bolt"></i>
+                <div class="bg-slate-900/70 rounded-2xl p-6 border border-slate-800 space-y-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-location-dot"></i>
                         </div>
                         <div>
-                            <p class="text-[11px] text-slate-400 leading-none">উদ্যোক্তা পরিচয়</p>
-                            <p class="text-xs font-bold text-white font-en mt-0.5">Founder @ SMMGROWBD</p>
+                            <span class="text-xs text-slate-400 block">বর্তমান ঠিকানা</span>
+                            <span id="displayInfoLocation" class="text-white font-semibold">ফেনী, বাংলাদেশ</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">পদবী (Role)</span>
+                            <span id="displayInfoRole" class="text-white font-semibold font-en">Owner & Founder</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-link"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">অফিসিয়াল ওয়েবসাইট</span>
+                            <a id="displayInfoSite" href="https://smmgrowbd.com" target="_blank" class="text-emerald-400 hover:underline font-semibold font-en break-all">smmgrowbd.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ABOUT ME SECTION -->
-        <section id="about" class="scroll-mt-24">
-            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
-                
-                <div class="flex flex-col md:flex-row gap-8 items-start justify-between">
-                    <div class="space-y-4 max-w-3xl">
-                        <div class="inline-flex items-center gap-2 text-emerald-400 font-semibold text-sm">
-                            <span class="w-6 h-0.5 bg-emerald-400 rounded-full"></span>
-                            <span>আমার সম্পর্কে (About Me)</span>
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white">
-                            ডিজিটাল মার্কেটিং ও অনলাইন উদ্যোক্তা হিসেবে আমার পথচলা
-                        </h2>
-                        <p id="about-detailed-text" class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                            আমি <strong class="text-white">ইশরাক হোসেন মিরাজ</strong>, বাংলাদেশের ফেনী জেলার একজন তরুণ অনলাইন উদ্যোক্তা। বর্তমানে আমি <span class="text-cyan-400 font-en font-semibold">SMMGROWBD (smmgrowbd.com)</span>-এর প্রতিষ্ঠাতা ও স্বত্বাধিকারী (Owner) হিসেবে কাজ করছি।
-                        </p>
-                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                            আমার প্ল্যাটফর্মের মাধ্যমে ব্যক্তি, ব্র্যান্ড এবং ব্যবসায়িক প্রতিষ্ঠানগুলোর জন্য নির্ভরযোগ্য সোশ্যাল মিডিয়া মার্কেটিং, ডিজিটাল ব্র্যান্ড গ্রোথ এবং Meta Verified ব্লু ব্যাজ ভেরিফিকেশন সেবা প্রদান করা হয়। কাজের পাশাপাশি খেলাধুলা, সাহিত্য, সংগীত ও আধুনিক প্রযুক্তির প্রতি আমার গভীর আগ্রহ রয়েছে।
-                        </p>
-                    </div>
+    <!-- Ventures & Projects Section -->
+    <section id="ventures" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="text-emerald-400 font-en text-xs font-bold uppercase tracking-widest block mb-1">— My Venture</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">আমার প্রতিষ্ঠান ও ডিজিটাল কার্যক্রম</h2>
+            </div>
+            <!-- Add Project Button (Admin Only) -->
+            <button onclick="openAddVentureModal()" class="admin-only items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs sm:text-sm font-medium border border-slate-700 transition self-start sm:self-auto">
+                <i class="fa-solid fa-plus"></i> নতুন অর্জন যোগ করুন
+            </button>
+        </div>
 
-                    <!-- Quick Highlights Box -->
-                    <div class="w-full md:w-72 shrink-0 grid grid-cols-2 md:grid-cols-1 gap-3.5">
-                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5">
-                            <p class="text-xs text-slate-400">বর্তমান ঠিকানা</p>
-                            <p class="text-base font-bold text-white mt-1 flex items-center gap-2">
-                                <i class="fa-solid fa-location-dot text-emerald-400"></i> ফেনী, বাংলাদেশ
-                            </p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5">
-                            <p class="text-xs text-slate-400">পদবী (Role)</p>
-                            <p class="text-base font-bold text-amber-400 font-en mt-1 flex items-center gap-2">
-                                <i class="fa-solid fa-crown text-amber-400"></i> Owner & Founder
-                            </p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5 col-span-2 md:col-span-1">
-                            <p class="text-xs text-slate-400">অফিসিয়াল ওয়েবসাইট</p>
-                            <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-cyan-300 hover:text-cyan-200 font-en mt-1 inline-flex items-center gap-1.5">
-                                smmgrowbd.com <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                            </a>
-                        </div>
+        <!-- Primary Venture Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border-emerald-500/30 glow-effect mb-8 relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-en font-bold">
+                        <i class="fa-solid fa-star"></i> PRIMARY BUSINESS
                     </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white font-en">
+                        SMMGROWBD <span class="text-base font-normal text-slate-400">(smmgrowbd.com)</span>
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        বাংলাদেশের একটি আধুনিক ও নির্ভরযোগ্য সোশ্যাল মিডিয়া মার্কেটিং (SMM) প্যানেল। ফেসবুক, ইউটিউব, ইনস্টাগ্রাম ও টিকটক গ্রোথ সার্ভিসসহ অফিশিয়াল <strong>Meta Verified ব্লু ব্যাজ</strong> ভেরিফিকেশন সেবা প্রদান করা হয়।
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-slate-950 font-bold text-sm transition shadow-lg">
+                        <span>ওয়েবসাইট ভিজিট করুন</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- VENTURES & WORK SECTION (ONLY SMMGROWBD) -->
-        <section id="ventures" class="scroll-mt-24 space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-2 text-cyan-400 font-semibold text-sm mb-2">
-                        <span class="w-6 h-0.5 bg-cyan-400 rounded-full"></span>
-                        <span>My Venture</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-bold text-white">আমার প্রতিষ্ঠান</h2>
+        <!-- Additional Achievements / Milestones Grid -->
+        <div id="venturesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card rounded-2xl p-6 hover:border-slate-600 transition">
+                <div class="w-11 h-11 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-brands fa-youtube"></i>
                 </div>
-                <button onclick="openUpdateModal('venture')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-emerald-300 font-medium transition flex items-center gap-2">
-                    <i class="fa-solid fa-plus"></i> নতুন অর্জন যোগ করুন
-                </button>
+                <h4 class="text-lg font-bold text-white mb-2">ডিজিটাল কনটেন্ট ক্রিয়েশন</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    YouTube (<span class="font-en text-slate-300">@mirazxfact</span>) এবং TikTok-এ নিয়মিত শর্ট-ফর্ম তথ্যমূলক ও ক্রিয়েটিভ ভিডিও তৈরি এবং ১,০০০+ সাবস্ক্রাইবার অর্জন।
+                </p>
             </div>
 
-            <!-- Featured Venture Card: SMMGROWBD -->
-            <div id="ventures-grid" class="grid grid-cols-1 gap-6">
-                <div class="glass-card rounded-3xl p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 border border-cyan-500/25 relative overflow-hidden">
-                    <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                    
-                    <div class="space-y-4 max-w-2xl">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 text-2xl">
-                                <i class="fa-solid fa-globe"></i>
-                
+            <div class="glass-card rounded-2xl p-6 hover:border-slate-600 transition">
+                <div class="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-certificate"></i>
+                </div>
+                <h4 class="text-lg font-bold text-white mb-2">Meta Verified ও ব্র্যান্ডিং</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Facebook, Instagram এবং WhatsApp-এ ব্লু ব্যাজ ভেরিফিকেশন এবং ডিজিটাল ব্র্যান্ড আইডেন্টিটি তৈরি ও পরিচালনা।
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 hover:border-slate-600 transition">
+                <div class=
