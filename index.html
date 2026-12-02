@@ -57,17 +57,12 @@
         .glow-effect {
             box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
         }
-        /* Admin elements hidden by default for visitors */
         .admin-only {
             display: none !important;
         }
         body.is-admin .admin-only {
             display: inline-flex !important;
         }
-        body.is-admin .admin-only-block {
-            display: block !important;
-        }
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #070b14; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
@@ -83,11 +78,11 @@
     </div>
 
     <!-- Admin Top Status Bar (Only visible when logged in) -->
-    <div id="adminBanner" class="admin-only w-full bg-emerald-600/90 text-white text-xs py-1.5 px-4 justify-between items-center backdrop-blur-md">
+    <div id="adminBanner" class="admin-only w-full bg-emerald-600/95 text-white text-xs py-2 px-4 justify-between items-center backdrop-blur-md">
         <span class="font-medium flex items-center gap-2">
             <i class="fa-solid fa-shield-halved"></i> অ্যাডমিন মোড চালু আছে (Miraz2039)
         </span>
-        <button onclick="logoutAdmin()" class="bg-slate-900/60 hover:bg-slate-900 px-3 py-0.5 rounded text-xs font-semibold transition">
+        <button onclick="logoutAdmin()" class="bg-slate-950/70 hover:bg-slate-950 px-3 py-1 rounded text-xs font-semibold transition cursor-pointer">
             লগআউট
         </button>
     </div>
@@ -113,11 +108,11 @@
                     <a href="#contact" class="hover:text-emerald-400 transition">যোগাযোগ</a>
                 </div>
 
-                <!-- Admin Edit Button (Hidden for general visitors) -->
-                <div class="flex items-center gap-3">
-                    <button onclick="openEditModal()" class="admin-only items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-medium transition cursor-pointer">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                        <span>তথ্য আপডেট</span>
+                <!-- Permanent Admin Panel Button -->
+                <div class="flex items-center gap-2">
+                    <button id="adminTriggerBtn" onclick="handleAdminButtonClick()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-medium transition cursor-pointer">
+                        <i id="btnIcon" class="fa-solid fa-lock"></i>
+                        <span id="btnText">অ্যাডমিন প্যানেল</span>
                     </button>
                 </div>
             </div>
@@ -139,7 +134,7 @@
                                  class="w-full h-full object-cover object-center transition duration-500 group-hover:scale-105">
                             
                             <!-- Change Photo Button (Admin Only) -->
-                            <label for="quickPhotoUpload" class="admin-only absolute top-3 right-3 bg-slate-900/85 hover:bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full cursor-pointer backdrop-blur-md border border-white/10 items-center gap-1.5 transition shadow-lg">
+                            <label for="quickPhotoUpload" class="admin-only absolute top-3 right-3 bg-slate-900/90 hover:bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full cursor-pointer backdrop-blur-md border border-white/10 items-center gap-1.5 transition shadow-lg">
                                 <i class="fa-solid fa-camera"></i> ছবি বদলান
                             </label>
                             <input type="file" id="quickPhotoUpload" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
@@ -247,7 +242,7 @@
                         </div>
                         <div>
                             <span class="text-xs text-slate-400 block">পদবী (Role)</span>
-                            <span id="displayInfoRole" class="text-white font-semibold font-en">Owner & Founder</span>
+                            <span class="text-white font-semibold font-en">Owner & Founder</span>
                         </div>
                     </div>
 
@@ -273,7 +268,7 @@
                 <h2 class="text-2xl sm:text-3xl font-bold text-white">আমার প্রতিষ্ঠান ও ডিজিটাল কার্যক্রম</h2>
             </div>
             <!-- Add Project Button (Admin Only) -->
-            <button onclick="openAddVentureModal()" class="admin-only items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs sm:text-sm font-medium border border-slate-700 transition self-start sm:self-auto">
+            <button onclick="openAddVentureModal()" class="admin-only items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs sm:text-sm font-medium border border-slate-700 transition self-start sm:self-auto cursor-pointer">
                 <i class="fa-solid fa-plus"></i> নতুন অর্জন যোগ করুন
             </button>
         </div>
@@ -325,4 +320,5 @@
             </div>
 
             <div class="glass-card rounded-2xl p-6 hover:border-slate-600 transition">
-                <div class=
+                <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-trophy
