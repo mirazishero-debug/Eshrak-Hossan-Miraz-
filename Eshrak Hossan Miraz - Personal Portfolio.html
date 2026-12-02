@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইশরাক হোসেন মিরাজ | Eshrak Hossan Miraz - Portfolio & Bio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        en: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#070b14',
+                        cardBg: 'rgba(15, 23, 42, 0.65)',
+                        accentEmerald: '#10b981',
+                        accentCyan: '#06b6d4',
+                        accentGold: '#f59e0b',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070b14;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.35);
+            box-shadow: 0 15px 35px -10px rgba(16, 185, 129, 0.15);
+        }
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #34d399 0%, #22d3ee 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 relative">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-cyan-500/15 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute -bottom-32 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-card border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand / Name -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-en font-extrabold text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        M
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">মিরাজ</span>
+                        <span class="text-[11px] font-en text-emerald-400 tracking-wider uppercase">SMMGROWBD</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-emerald-400 transition-colors">আমার সম্পর্কে</a>
+                    <a href="#ventures" class="hover:text-emerald-400 transition-colors">আমার প্রতিষ্ঠান</a>
+                    <a href="#favorites" class="hover:text-emerald-400 transition-colors">পছন্দ ও আগ্রহ</a>
+                    <a href="#contact" class="hover:text-emerald-400 transition-colors">যোগাযোগ</a>
+                </nav>
+
+                <!-- Action Button: Quick Update Mode -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openUpdateModal()" class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-semibold transition-all active:scale-95">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>তথ্য যোগ / আপডেট</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 space-y-20 sm:space-y-28">
+
+        <!-- HERO SECTION -->
+        <section class="pt-4 sm:pt-10 flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-14">
+            <!-- Left Text Content -->
+            <div class="w-full lg:w-3/5 text-center lg:text-left space-y-6">
+                <!-- Location & Status Badge -->
+                <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-white/10 text-xs sm:text-sm text-slate-300">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span>ফেনী, বাংলাদেশ (Feni, Bangladesh)</span>
+                    <span class="text-slate-600">•</span>
+                    <span class="text-cyan-400 font-en font-medium">Owner @ SMMGROWBD</span>
+                </div>
+
+                <!-- Main Headline -->
+                <div class="space-y-2">
+                    <p class="text-emerald-400 font-medium text-base sm:text-lg">আসসালামু আলাইকুম, আমি</p>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                        ইশরাক হোসেন <span class="text-gradient">মিরাজ</span>
+                    </h1>
+                    <p class="font-en text-lg sm:text-xl font-semibold text-slate-300 tracking-wide">
+                        Eshrak Hossan Miraz
+                    </p>
+                </div>
+
+                <!-- Tagline Pills -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs sm:text-sm font-en font-medium">
+                        <i class="fa-solid fa-crown mr-1.5 text-amber-400"></i>Owner of SMMGROWBD
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-en font-medium">
+                        <i class="fa-solid fa-chart-line mr-1.5"></i>SMM Entrepreneur
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs sm:text-sm font-en font-medium">
+                        <i class="fa-solid fa-futbol mr-1.5"></i>Football & Tech Enthusiast
+                    </span>
+                </div>
+
+                <!-- Short Hero Bio -->
+                <p id="hero-bio-text" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    ফেনী থেকে পরিচালিত একজন তরুণ ডিজিটাল উদ্যোক্তা এবং <span class="text-cyan-400 font-en font-semibold">SMMGROWBD (smmgrowbd.com)</span>-এর প্রতিষ্ঠাতা ও স্বত্বাধিকারী। ডিজিটাল সোশ্যাল মিডিয়া মার্কেটিং, ব্র্যান্ড গ্রোথ এবং আধুনিক প্রযুক্তির মাধ্যমে অনলাইন সেবা প্রদানে কাজ করে যাচ্ছি।
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                    <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-base"></i>
+                        <span class="font-en">Visit smmgrowbd.com</span>
+                    </a>
+                    <a href="#ventures" class="px-6 py-3 rounded-xl glass-card hover:bg-white/10 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                        <span>বিস্তারিত দেখুন</span>
+                        <i class="fa-solid fa-arrow-down text-xs text-emerald-400"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Profile Image with Stylish Frame & Fallback Uploader -->
+            <div class="w-full lg:w-2/5 flex justify-center">
+                <div class="relative group animate-float">
+                    <!-- Outer Glowing Ring -->
+                    <div class="absolute -inset-1.5 bg-gradient-to-tr from-emerald-500 via-cyan-400 to-amber-400 rounded-[2rem] blur-md opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                    
+                    <!-- Image Container -->
+                    <div class="relative w-72 h-80 sm:w-80 sm:h-96 rounded-[1.85rem] overflow-hidden bg-slate-900 border-2 border-white/15 shadow-2xl">
+                        <img 
+                            id="profile-photo-img"
+                            src="1000072787.jpg" 
+                            alt="ইশরাক হোসেন মিরাজ - Eshrak Hossan Miraz" 
+                            style="object-fit: cover; object-position: top center;"
+                            class="w-full h-full group-hover:scale-105 transition-transform duration-700"
+                            onerror="handleImageFallback(this)"
+                        >
+                        
+                        <!-- Quick Photo Upload / Change Trigger (Helpful if preview blocks local image path) -->
+                        <label for="photo-upload-input" title="ছবি পরিবর্তন বা আপলোড করুন" class="cursor-pointer absolute top-3.5 right-3.5 px-3 py-1.5 rounded-xl bg-slate-950/75 hover:bg-emerald-500 text-white hover:text-slate-950 border border-white/15 backdrop-blur-md text-xs font-medium flex items-center gap-1.5 transition-all shadow-lg z-20">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>ছবি বদলান</span>
+                        </label>
+                        <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+                        <!-- Fallback Notice Banner (Shown only if relative image fails in sandbox preview) -->
+                        <div id="photo-fallback-banner" class="hidden absolute inset-x-3 top-14 p-2.5 rounded-xl bg-amber-500/90 text-slate-950 text-xs font-semibold text-center backdrop-blur-md shadow-lg z-20">
+                            প্রিভিউতে ছবি দেখা না গেলে উপরের <strong>"ছবি বদলান"</strong> বাটনে ক্লিক করে গ্যালারি থেকে ছবিটি সিলেক্ট করুন।
+                        </div>
+
+                        <!-- Subtle Bottom Gradient Overlay -->
+                        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent flex items-end p-5">
+                            <div class="w-full flex items-center justify-between">
+                                <div>
+                                    <p class="text-white font-bold text-base leading-tight">ইশরাক হোসেন মিরাজ</p>
+                                    <p class="text-emerald-400 font-en text-xs font-medium">Owner, SMMGROWBD</p>
+                                </div>
+                                <span class="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 backdrop-blur-md">
+                                    <i class="fa-solid fa-check text-sm"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge: Owner Badge -->
+                    <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl glass-card border border-cyan-400/30 absolute -bottom-4 -left-6 shadow-xl">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-slate-400 leading-none">উদ্যোক্তা পরিচয়</p>
+                            <p class="text-xs font-bold text-white font-en mt-0.5">Founder @ SMMGROWBD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME SECTION -->
+        <section id="about" class="scroll-mt-24">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="flex flex-col md:flex-row gap-8 items-start justify-between">
+                    <div class="space-y-4 max-w-3xl">
+                        <div class="inline-flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+                            <span class="w-6 h-0.5 bg-emerald-400 rounded-full"></span>
+                            <span>আমার সম্পর্কে (About Me)</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                            ডিজিটাল মার্কেটিং ও অনলাইন উদ্যোক্তা হিসেবে আমার পথচলা
+                        </h2>
+                        <p id="about-detailed-text" class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            আমি <strong class="text-white">ইশরাক হোসেন মিরাজ</strong>, বাংলাদেশের ফেনী জেলার একজন তরুণ অনলাইন উদ্যোক্তা। বর্তমানে আমি <span class="text-cyan-400 font-en font-semibold">SMMGROWBD (smmgrowbd.com)</span>-এর প্রতিষ্ঠাতা ও স্বত্বাধিকারী (Owner) হিসেবে কাজ করছি।
+                        </p>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            আমার প্ল্যাটফর্মের মাধ্যমে ব্যক্তি, ব্র্যান্ড এবং ব্যবসায়িক প্রতিষ্ঠানগুলোর জন্য নির্ভরযোগ্য সোশ্যাল মিডিয়া মার্কেটিং, ডিজিটাল ব্র্যান্ড গ্রোথ এবং Meta Verified ব্লু ব্যাজ ভেরিফিকেশন সেবা প্রদান করা হয়। কাজের পাশাপাশি খেলাধুলা, সাহিত্য, সংগীত ও আধুনিক প্রযুক্তির প্রতি আমার গভীর আগ্রহ রয়েছে।
+                        </p>
+                    </div>
+
+                    <!-- Quick Highlights Box -->
+                    <div class="w-full md:w-72 shrink-0 grid grid-cols-2 md:grid-cols-1 gap-3.5">
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5">
+                            <p class="text-xs text-slate-400">বর্তমান ঠিকানা</p>
+                            <p class="text-base font-bold text-white mt-1 flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-emerald-400"></i> ফেনী, বাংলাদেশ
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5">
+                            <p class="text-xs text-slate-400">পদবী (Role)</p>
+                            <p class="text-base font-bold text-amber-400 font-en mt-1 flex items-center gap-2">
+                                <i class="fa-solid fa-crown text-amber-400"></i> Owner & Founder
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5 col-span-2 md:col-span-1">
+                            <p class="text-xs text-slate-400">অফিসিয়াল ওয়েবসাইট</p>
+                            <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-cyan-300 hover:text-cyan-200 font-en mt-1 inline-flex items-center gap-1.5">
+                                smmgrowbd.com <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VENTURES & WORK SECTION (ONLY SMMGROWBD) -->
+        <section id="ventures" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-cyan-400 font-semibold text-sm mb-2">
+                        <span class="w-6 h-0.5 bg-cyan-400 rounded-full"></span>
+                        <span>My Venture</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white">আমার প্রতিষ্ঠান</h2>
+                </div>
+                <button onclick="openUpdateModal('venture')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-emerald-300 font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> নতুন অর্জন যোগ করুন
+                </button>
+            </div>
+
+            <!-- Featured Venture Card: SMMGROWBD -->
+            <div id="ventures-grid" class="grid grid-cols-1 gap-6">
+                <div class="glass-card rounded-3xl p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 border border-cyan-500/25 relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="space-y-4 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 text-2xl">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-2xl sm:text-3xl font-bold text-white font-en">SMMGROWBD</h3>
+                                    <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-en font-semibold">
+                                        Owner & Founder
+                                    </span>
+                                </div>
+                                <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-en text-sm sm:text-base font-medium inline-flex items-center gap-1.5 mt-0.5">
+                                    https://smmgrowbd.com <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            <strong>SMMGROWBD</strong> হলো একটি আধুনিক ও বিশ্বস্ত সোশ্যাল মিডিয়া মার্কেটিং (SMM) প্যানেল প্ল্যাটফর্ম, যার প্রতিষ্ঠাতা ও স্বত্বাধিকারী আমি নিজে। এই প্ল্যাটফর্মের মাধ্যমে Facebook, Instagram ও WhatsApp-এ সোশ্যাল মিডিয়া গ্রোথ, এনগেজমেন্ট বুস্টিং এবং <strong>Meta Verified</strong> ব্লু ব্যাজ ভেরিফিকেশন সার্ভিস অত্যন্ত দ্রুততা ও নিরাপত্তার সাথে প্রদান করা হয়।
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-3 py-1 rounded-lg bg-slate-900/90 border border-white/10 text-xs text-slate-300 font-en">Meta Verified Service</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-900/90 border border-white/10 text-xs text-slate-300 font-en">Social Media Growth</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-900/90 border border-white/10 text-xs text-slate-300 font-en">24/7 Automated Panel</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full lg:w-auto shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
+                        <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2">
+                            <span class="font-en">smmgrowbd.com ভিজিট করুন</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME SECTION -->
+        <section id="about" class="scroll-mt-24">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="flex flex-col md:flex-row gap-8 items-start justify-between">
+                    <div class="space-y-4 max-w-3xl">
+                        <div class="inline-flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+                            <span class="w-6 h-0.5 bg-emerald-400 rounded-full"></span>
+                            <span>আমার সম্পর্কে (About Me)</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                            ডিজিটাল কন্টেন্ট, মার্কেটিং এবং ক্রীড়াঙ্গনে আমার পথচলা
+                        </h2>
+                        <p id="about-detailed-text" class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            আমি <strong class="text-white">ইশরাক হোসেন মিরাজ</strong>, বাংলাদেশের ফেনী জেলার একজন তরুণ উদ্যোক্তা এবং শর্ট-ফর্ম ডিজিটাল কন্টেন্ট ক্রিয়েটর। ডিজিটাল দুনিয়ায় সৃজনশীল ভিডিও তৈরি এবং সোশ্যাল মিডিয়া ব্র্যান্ডিং নিয়ে কাজ করতে আমি ভালোবাসি। ইউটিউব ও টিকটকে <span class="text-emerald-400 font-en font-medium">@mirazxfact</span> হ্যান্ডেলের মাধ্যমে নিয়মিত আকর্ষণীয় শর্ট ভিডিও, ভয়েসওভার কন্টেন্ট এবং ফুটবল এডিট প্রকাশ করি। 
+                        </p>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            পাশাপাশি অনলাইন উদ্যোক্তা হিসেবে <span class="text-cyan-400 font-en font-medium">SMM Follow BD</span> এবং <span class="text-cyan-400 font-en font-medium">SMMGROWBD</span>-এর মাধ্যমে সোশ্যাল মিডিয়া গ্রোথ ও ভেরিফিকেশন সেবা প্রদান করছি। প্রযুক্তির পাশাপাশি মাঠের ফুটবল ও স্থানীয় ক্রীড়া আয়োজনেও আমি সমানভাবে সক্রিয়।
+                        </p>
+                    </div>
+
+                    <!-- Quick Highlights Box -->
+                    <div class="w-full md:w-72 shrink-0 grid grid-cols-2 md:grid-cols-1 gap-3.5">
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5">
+                            <p class="text-xs text-slate-400">বর্তমান ঠিকানা</p>
+                            <p class="text-base font-bold text-white mt-1 flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-emerald-400"></i> ফেনী, বাংলাদেশ
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5">
+                            <p class="text-xs text-slate-400">ইউটিউব মাইলফলক</p>
+                            <p class="text-base font-bold text-amber-400 font-en mt-1 flex items-center gap-2">
+                                <i class="fa-brands fa-youtube text-red-500"></i> 1,000+ Subscribers
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5 col-span-2 md:col-span-1">
+                            <p class="text-xs text-slate-400">প্রধান প্ল্যাটফর্মসমূহ</p>
+                            <p class="text-sm font-semibold text-cyan-300 font-en mt-1">
+                                smmfollowbd.com • smmgrowbd.com
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VENTURES & WORK SECTION -->
+        <section id="ventures" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-cyan-400 font-semibold text-sm mb-2">
+                        <span class="w-6 h-0.5 bg-cyan-400 rounded-full"></span>
+                        <span>Ventures & Projects</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white">আমার কাজ ও প্রজেক্টসমূহ</h2>
+                </div>
+                <button onclick="openUpdateModal('venture')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-emerald-300 font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> নতুন প্রজেক্ট যোগ করুন
+                </button>
+            </div>
+
+            <!-- Ventures Grid -->
+            <div id="ventures-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1: YouTube & TikTok -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 text-xl">
+                                <i class="fa-brands fa-youtube"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-en font-semibold">
+                                1K+ Subs 🎉
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">YouTube & TikTok Creator</h3>
+                            <p class="text-emerald-400 font-en text-sm font-medium">@mirazxfact</p>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            আকর্ষণীয় শর্ট-ফর্ম ভিডিও, ভয়েসওভার কন্টেন্ট এবং বিশেষ করে লিওনেল মেসিকে নিয়ে দারুণ সব ফুটবল এডিট তৈরি করি। সম্প্রতি ইউটিউবে ১,০০০ সাবস্ক্রাইবারের মাইলফলক পূর্ণ হয়েছে।
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Short-form & Edits</span>
+                        <a href="https://youtube.com/@mirazxfact" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5">
+                            চ্যানেল দেখুন <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: SMM Follow BD -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-medium">
+                                Founder & Operator
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white font-en">SMM Follow BD</h3>
+                            <p class="text-cyan-400 font-en text-sm font-medium">smmfollowbd.com</p>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            বাংলাদেশের একটি বিশ্বস্ত সোশ্যাল মিডিয়া মার্কেটিং (SMM) প্যানেল। এর মাধ্যমে Facebook, Instagram ও WhatsApp-এ সোশ্যাল গ্রোথ এবং Meta Verified ব্লু ব্যাজ সার্ভিস প্রদান করা হয়।
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">SMM & Meta Verified</span>
+                        <a href="https://smmfollowbd.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5">
+                            ভিজিট করুন <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: SMMGROWBD -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-medium">
+                                Co-Platform
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white font-en">SMMGROWBD</h3>
+                            <p class="text-cyan-400 font-en text-sm font-medium">smmgrowbd.com</p>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            দ্রুত এবং নির্ভরযোগ্য ডিজিটাল মার্কেটিং ও সোশ্যাল মিডিয়া এনগেজমেন্ট সলিউশন প্রদানের জন্য পরিচালিত সহযোগী অনলাইন প্ল্যাটফর্ম।
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Digital Growth Hub</span>
+                        <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5">
+                            ভিজিট করুন <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Smart Feni App Promo -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 text-xs font-medium">
+                                Creative Script & Visuals
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white font-en">Smart Feni App Promo</h3>
+                            <p class="text-purple-300 text-sm font-medium">প্রোমোশনাল ভিডিও ও ভিজ্যুয়াল অ্যাসেট</p>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            স্থানীয় নাগরিক সেবাভিত্তিক মোবাইল অ্যাপ্লিকেশন <strong>Smart Feni</strong>-এর প্রচারণার জন্য আকর্ষণীয় প্রোমোশনাল ভিডিও স্ক্রিপ্ট এবং ভিজ্যুয়াল অ্যাসেট তৈরি করেছি।
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">App Marketing & Editing</span>
+                        <span class="text-xs font-semibold text-purple-300">Feni Local Tech</span>
+                    </div>
+                </div>
+
+                <!-- Card 5: Community Sports Organizer -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 md:col-span-2 lg:col-span-2">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-medium">
+                                Organizing Committee Member
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">ডে নাইট মিনিবার ফুটবল টুর্নামেন্ট ২০২৬ ইং</h3>
+                            <p class="text-amber-400 text-sm font-medium flex items-center gap-1.5 mt-1">
+                                <i class="fa-solid fa-location-dot"></i> মমতাজ মিয়ার হাট স্কুল মাঠ, ফেনী
+                            </p>
+                        </div>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            এলাকার তরুণ সমাজকে খেলাধুলায় উদ্বুদ্ধ করতে আয়োজিত <strong>"ডে নাইট মিনিবার ফুটবল টুর্নামেন্ট ২০২৬ ইং"</strong>-এর পরিচালনা কমিটির একজন সক্রিয় সদস্য হিসেবে টুর্নামেন্টের সার্বিক ব্যবস্থাপনা ও প্রচারণায় দায়িত্ব পালন করছি।
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Community Sports Leadership</span>
+                        <span class="text-xs font-semibold text-amber-300">Feni Football Community</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTERESTS & FAVORITES SECTION -->
+        <section id="favorites" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
+                        <span class="w-6 h-0.5 bg-amber-400 rounded-full"></span>
+                        <span>Interests & Favorites</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white">আমার পছন্দ ও আগ্রহ</h2>
+                </div>
+                <button onclick="openUpdateModal('favorite')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-amber-300 font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> পছন্দের তালিকা আপডেট করুন
+                </button>
+            </div>
+
+            <div id="favorites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- Favorite 1: Sports & Messi -->
+                <div class="glass-card rounded-3xl p-6 space-y-3 border-t-2 border-t-emerald-400/60">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">খেলাধুলা ও আদর্শ</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        ফুটবল আমার সবচেয়ে প্রিয় খেলা এবং কিংবদন্তি <strong class="text-emerald-300">লিওনেল মেসি (Lionel Messi)</strong> আমার প্রিয় ফুটবলার।
+                    </p>
+                </div>
+
+                <!-- Favorite 2: Favorite Poem -->
+                <div class="glass-card rounded-3xl p-6 space-y-3 border-t-2 border-t-cyan-400/60">
+                    <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">প্রিয় কবিতা</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        সাহিত্য ও কবিতার মাঝে <strong class="text-cyan-300">“কাজল চোখের মেয়ে”</strong> কবিতাটি আমার হৃদয়ের খুব কাছের।
+                    </p>
+                </div>
+
+                <!-- Favorite 3: Favorite Songs -->
+                <div class="glass-card rounded-3xl p-6 space-y-3 border-t-2 border-t-amber-400/60">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">প্রিয় গানসমূহ</h3>
+                    <ul class="text-sm text-slate-300 space-y-1.5">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-play text-xs text-amber-400"></i>
+                            <strong class="text-amber-200">খোলা হাওয়া</strong>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-play text-xs text-amber-400"></i>
+                            <strong class="text-amber-200">কোনো এক পূর্ণিমা রাতে</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Favorite 4: Gaming & Tech -->
+                <div class="glass-card rounded-3xl p-6 space-y-3 border-t-2 border-t-purple-400/60">
+                    <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">গেমিং ও টেকনোলজি</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        <strong class="text-purple-300 font-en">Grand Theft Auto VI (GTA VI)</strong>-এর প্রতি বিশেষ আগ্রহ, পাশাপাশি ডিজিটাল পেমেন্ট/ফিনটেক এবং আধুনিক স্মার্টফোন টেকনোলজি।
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DYNAMIC CUSTOM UPDATES SECTION (Populated when user adds new info) -->
+        <section id="custom-updates-section" class="hidden scroll-mt-24 space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-1">
+                        <span class="w-6 h-0.5 bg-emerald-400 rounded-full"></span>
+                        <span>Latest Updates</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">সাম্প্রতিক সংযোজন ও আপডেট</h2>
+                </div>
+                <button onclick="clearCustomUpdates()" class="text-xs text-rose-400 hover:text-rose-300 underline">
+                    সব কাস্টম আপডেট মুছুন
+                </button>
+            </div>
+            <div id="custom-updates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Dynamic cards will be injected here -->
+            </div>
+        </section>
+
+        <!-- CONTACT & SOCIAL LINKS SECTION -->
+        <section id="contact" class="scroll-mt-24">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
+                <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-96 h-40 bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+                
+                <div class="space-y-2 max-w-xl mx-auto">
+                    <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-semibold">
+                        যোগাযোগ ও ওয়েবসাইট
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white">আমার সাথে যুক্ত হোন</h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        সোশ্যাল মিডিয়া মার্কেটিং সার্ভিস, Meta Verified অথবা যেকোনো প্রয়োজনে আমার অফিসিয়াল প্ল্যাটফর্ম ভিজিট করতে পারেন।
+                    </p>
+                </div>
+
+                <!-- Primary Website Link -->
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                    <a href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-2xl bg-slate-900/90 hover:bg-cyan-500/15 border border-cyan-500/30 hover:border-cyan-400 text-white flex items-center gap-3.5 transition-all group shadow-lg">
+                        <i class="fa-solid fa-globe text-2xl text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-left">
+                            <p class="text-[11px] text-slate-400 leading-none">Official Platform (Owner)</p>
+                            <p class="text-base font-en font-bold text-cyan-300 mt-0.5">smmgrowbd.com</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/5 bg-slate-950/60 backdrop-blur-md py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <p>© ২০২৬ <span class="text-white font-semibold">ইশরাক হোসেন মিরাজ (Eshrak Hossan Miraz)</span>। সর্বস্বত্ব সংরক্ষিত।</p>
+            <p class="text-xs text-slate-500">ফেনী, বাংলাদেশ • Built with Love & Innovation</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE QUICK UPDATE / EDIT MODAL -->
+    <div id="update-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-emerald-500/30 shadow-2xl space-y-5 relative animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                    <h3 class="text-xl font-bold text-white">নতুন তথ্য যোগ / আপডেট করুন</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">আপনার বায়ো, নতুন প্রজেক্ট বা পছন্দের তথ্য সরাসরি এখানে যুক্ত করুন</p>
+                </div>
+                <button onclick="closeUpdateModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="update-form" class="space-y-4">
+                <!-- Category Select -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">কী ধরনের তথ্য যোগ করতে চান?</label>
+                    <select id="update-type" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400">
+                        <option value="venture">নতুন অর্জন / প্রজেক্ট (Achievement & Project)</option>
+                        <option value="favorite">নতুন পছন্দ বা আগ্রহ (Favorite & Interest)</option>
+                        <option value="bio">হিরো বায়ো টেক্সট পরিবর্তন (Update Hero Bio)</option>
+                    </select>
+                </div>
+
+                <!-- Title Input (Hidden if updating Bio) -->
+                <div id="title-field-group">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">শিরোনাম (Title)</label>
+                    <input type="text" id="update-title" placeholder="যেমন: নতুন কোনো প্রজেক্ট বা ব্যক্তিগত অর্জন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400">
+                </div>
+
+                <!-- Tag / Subtitle Input -->
+                <div id="tag-field-group">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">ট্যাগ বা লিংক (ঐচ্ছিক)</label>
+                    <input type="text" id="update-tag" placeholder="যেমন: https://smmgrowbd.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400">
+                </div>
+
+                <!-- Title Input (Hidden if updating Bio) -->
+                <div id="title-field-group">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">শিরোনাম (Title)</label>
+                    <input type="text" id="update-title" placeholder="যেমন: নতুন ইউটিউব চ্যানেল বা টুর্নামেন্ট অর্জন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400">
+                </div>
+
+                <!-- Tag / Subtitle Input -->
+                <div id="tag-field-group">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">ট্যাগ বা লিংক (ঐচ্ছিক)</label>
+                    <input type="text" id="update-tag" placeholder="যেমন: @mirazxfact বা https://..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400">
+                </div>
+
+                <!-- Description Input -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">বিস্তারিত বিবরণ (Description)</label>
+                    <textarea id="update-desc" rows="3" required placeholder="আপনার নতুন তথ্যটি সংক্ষেপে লিখুন..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400"></textarea>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeUpdateModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-medium">
+                        বাতিল
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 hover:opacity-95 transition">
+                        সংরক্ষণ করুন
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl glass-card border border-emerald-500/40 text-emerald-300 text-sm font-medium shadow-2xl">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">তথ্য সফলভাবে আপডেট হয়েছে!</span>
+    </div>
+
+    <!-- JavaScript for Interactive Updates & LocalStorage Persistence -->
+    <script>
+        const STORAGE_KEY_UPDATES = 'miraz_portfolio_custom_updates_v2';
+        const STORAGE_KEY_BIO = 'miraz_portfolio_custom_bio_v2';
+        const STORAGE_KEY_PHOTO = 'miraz_portfolio_custom_photo_v2';
+
+        const modal = document.getElementById('update-modal');
+        const updateTypeSelect = document.getElementById('update-type');
+        const titleFieldGroup = document.getElementById('title-field-group');
+        const tagFieldGroup = document.getElementById('tag-field-group');
+        const updateForm = document.getElementById('update-form');
+
+        // Handle image fallback if relative local file is blocked in sandboxed preview
+        function handleImageFallback(imgElement) {
+            const savedPhoto = localStorage.getItem(STORAGE_KEY_PHOTO);
+            if (savedPhoto) {
+                imgElement.src = savedPhoto;
+                return;
+            }
+            imgElement.onerror = null;
+            imgElement.src = 'https://placehold.co/600x750/0f172a/34d399?text=Eshrak+Hossan+Miraz';
+            const banner = document.getElementById('photo-fallback-banner');
+            if (banner) banner.classList.remove('hidden');
+        }
+
+        // Allow user to pick/upload photo directly so it displays and persists in localStorage
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const imgElement = document.getElementById('profile-photo-img');
+                imgElement.src = dataUrl;
+                const banner = document.getElementById('photo-fallback-banner');
+                if (banner) banner.classList.add('hidden');
+                try {
+                    localStorage.setItem(STORAGE_KEY_PHOTO, dataUrl);
+                } catch (err) {
+                    console.warn('Image too large for localStorage, displayed for current session.');
+                }
+                showToast('আপনার ছবি সফলভাবে সেট করা হয়েছে!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Show/hide fields based on selected update type
+        updateTypeSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'bio') {
+                titleFieldGroup.classList.add('hidden');
+                tagFieldGroup.classList.add('hidden');
+                document.getElementById('update-desc').value = document.getElementById('hero-bio-text').innerText.trim();
+            } else {
+                titleFieldGroup.classList.remove('hidden');
+                tagFieldGroup.classList.remove('hidden');
+                document.getElementById('update-desc').value = '';
+            }
+        });
+
+        function openUpdateModal(defaultType = 'venture') {
+            updateTypeSelect.value = defaultType;
+            updateTypeSelect.dispatchEvent(new Event('change'));
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeUpdateModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            updateForm.reset();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-msg').innerText = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Load saved updates and custom photo on page load
+        function renderSavedData() {
+            const savedPhoto = localStorage.getItem(STORAGE_KEY_PHOTO);
+            if (savedPhoto) {
+                document.getElementById('profile-photo-img').src = savedPhoto;
+            }
+
+            const savedBio = localStorage.getItem(STORAGE_KEY_BIO);
+            if (savedBio) {
+                document.getElementById('hero-bio-text').innerText = savedBio;
+            }
+
+            const updates = JSON.parse(localStorage.getItem(STORAGE_KEY_UPDATES) || '[]');
+            const customSection = document.getElementById('custom-updates-section');
+            const customGrid = document.getElementById('custom-updates-grid');
+
+            if (updates.length > 0) {
+                customSection.classList.remove('hidden');
+                customGrid.innerHTML = '';
+
+                updates.forEach((item, index) => {
+                    const isVenture = item.type === 'venture';
+                    const badgeColor = isVenture ? 'emerald' : 'amber';
+                    const badgeLabel = isVenture ? 'নতুন অর্জন / প্রজেক্ট' : 'পছন্দ ও আগ্রহ';
+                    const iconClass = isVenture ? 'fa-star' : 'fa-heart';
+
+                    const card = document.createElement('div');
+                    card.className = 'glass-card rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative group';
+                    card.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-${badgeColor}-500/15 border border-${badgeColor}-500/30 flex items-center justify-center text-${badgeColor}-400">
+                                    <i class="fa-solid ${iconClass}"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-${badgeColor}-500/15 text-${badgeColor}-300 border border-${badgeColor}-500/30 text-xs font-medium">
+                                    ${badgeLabel}
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">${escapeHTML(item.title)}</h3>
+                                ${item.tag ? `<p class="text-cyan-400 font-en text-xs font-medium mt-0.5">${escapeHTML(item.tag)}</p>` : ''}
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed">${escapeHTML(item.desc)}</p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+                            <span>${item.date}</span>
+                            <button onclick="deleteSingleUpdate(${index})" class="text-rose-400 hover:text-rose-300 transition">
+                                <i class="fa-solid fa-trash-can mr-1"></i>মুছুন
+                            </button>
+                        </div>
+                    `;
+                    customGrid.appendChild(card);
+                });
+            } else {
+                customSection.classList.add('hidden');
+            }
+        }
+
+        // Handle Form Submission
+        updateForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const type = updateTypeSelect.value;
+            const title = document.getElementById('update-title').value.trim();
+            const tag = document.getElementById('update-tag').value.trim();
+            const desc = document.getElementById('update-desc').value.trim();
+
+            if (!desc) return;
+
+            if (type === 'bio') {
+                localStorage.setItem(STORAGE_KEY_BIO, desc);
+                document.getElementById('hero-bio-text').innerText = desc;
+                showToast('হিরো বায়ো সফলভাবে আপডেট করা হয়েছে!');
+            } else {
+                const updates = JSON.parse(localStorage.getItem(STORAGE_KEY_UPDATES) || '[]');
+                updates.unshift({
+                    type,
+                    title: title || 'নতুন আপডেট',
+                    tag,
+                    desc,
+                    date: new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' })
+                });
+                localStorage.setItem(STORAGE_KEY_UPDATES, JSON.stringify(updates));
+                renderSavedData();
+                showToast('নতুন তথ্য ওয়েবসাইটে যুক্ত হয়েছে!');
+            }
+
+            closeUpdateModal();
+        });
+
+        function deleteSingleUpdate(index) {
+            const updates = JSON.parse(localStorage.getItem(STORAGE_KEY_UPDATES) || '[]');
+            updates.splice(index, 1);
+            localStorage.setItem(STORAGE_KEY_UPDATES, JSON.stringify(updates));
+            renderSavedData();
+            showToast('তথ্যটি মুছে ফেলা হয়েছে।');
+        }
+
+        function clearCustomUpdates() {
+            localStorage.removeItem(STORAGE_KEY_UPDATES);
+            renderSavedData();
+            showToast('সব কাস্টম আপডেট মুছে ফেলা হয়েছে।');
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeUpdateModal();
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', renderSavedData);
+    </script>
+</body>
+</html>
