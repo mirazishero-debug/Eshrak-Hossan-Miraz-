@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইশরাক হোসেন মিরাজ | Founder &amp; CEO - SMM GROW BD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #070b14;
+            --accent-orange: #f97316;
+            --accent-amber: #fb923c;
+        }
+        body {
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(249, 115, 22, 0.35);
+            box-shadow: 0 12px 35px -10px rgba(249, 115, 22, 0.14);
+        }
+        .glass-nav {
+            background: rgba(7, 11, 20, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        /* Ambient Glow Blobs */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* Floating Animation for Hero Card & Badges */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes floatDelayed {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+        .animate-float-delay {
+            animation: floatDelayed 4.5s ease-in-out 1.2s infinite;
+        }
+        /* Scroll Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Active Nav Link */
+        .nav-link {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .nav-link.active {
+            color: #f97316;
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2.5px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #f97316, #fbbf24);
+        }
+        .gradient-orange {
+            background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 9999px;
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.28);
+            color: #fb923c;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #070b14; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 9999px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow w-96 h-96 bg-orange-500/10 -top-20 -left-20"></div>
+    <div class="ambient-glow w-[28rem] h-[28rem] bg-indigo-600/10 top-1/3 -right-24"></div>
+    <div class="ambient-glow w-96 h-96 bg-amber-500/10 bottom-10 left-1/4"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-[110] hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="glass-card bg-[#0d1424]/95 border-l-4 border-orange-500 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <p id="toast-msg" class="text-sm font-medium text-slate-100">সফলভাবে সম্পন্ন হয়েছে!</p>
+        </div>
+    </div>
+
+    <!-- STICKY GLASS TOP NAVBAR -->
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Left: Customizable Logo Image + Text -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div id="nav-logo-badge" class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/25 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-crown text-white text-sm"></i>
+                </div>
+                <img id="nav-logo-img" src="" alt="Brand Logo" class="hidden w-9 h-9 rounded-xl object-cover border border-orange-500/40 shadow-md">
+                <div class="leading-tight">
+                    <span id="nav-brand-title" class="block text-base sm:text-lg font-extrabold tracking-tight text-white">ইশরাক হোসেন মিরাজ</span>
+                    <span id="nav-brand-sub" class="block text-[10px] font-bold tracking-widest text-orange-400 uppercase">SMM GROW BD</span>
+                </div>
+            </a>
+
+            <!-- Center/Right: Desktop Navigation Links with Scroll-Spy -->
+            <nav id="desktop-nav" class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-slate-300">
+                <a href="#home" data-section="home" class="nav-link active hover:text-orange-400">হোম</a>
+                <a href="#about" data-section="about" class="nav-link hover:text-orange-400">আমার সম্পর্কে</a>
+                <a href="#company" data-section="company" class="nav-link hover:text-orange-400">কোম্পানি</a>
+                <a href="#services" data-section="services" class="nav-link hover:text-orange-400">সেবা</a>
+                <a href="#platform" data-section="platform" class="nav-link hover:text-orange-400">প্ল্যাটফর্ম</a>
+                <a href="#blog" data-section="blog" class="nav-link hover:text-orange-400">ব্লগ</a>
+                <a href="#contact" data-section="contact" class="nav-link hover:text-orange-400">যোগাযোগ</a>
+            </nav>
+
+            <!-- Right: Quick Website Button, Discreet Admin Lock & Mobile Menu -->
+            <div class="flex items-center gap-2.5">
+                <a id="nav-quick-web" href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/30 text-orange-300 text-xs font-bold transition">
+                    <span>SMM GROW BD</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <button onclick="openAdminLogin()" title="Admin Control" aria-label="Admin Control" class="w-9 h-9 rounded-xl glass-card hover:border-orange-500/60 text-slate-400 hover:text-orange-400 flex items-center justify-center">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                </button>
+                <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden w-9 h-9 rounded-xl glass-card text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 px-4 py-3 space-y-1 bg-[#070b14]/95">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">হোম</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">আমার সম্পর্কে</a>
+            <a href="#company" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">কোম্পানি</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">সেবা</a>
+            <a href="#platform" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">প্ল্যাটফর্ম</a>
+            <a href="#blog" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">ব্লগ</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">যোগাযোগ</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative z-10 pt-10 pb-16 md:pt-16 md:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal-up visible">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-emerald-500/30 text-xs font-semibold text-emerald-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span id="hero-status-text">Available for Business &amp; Strategy Consulting</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h1 id="hero-greeting" class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-white leading-[1.18]">
+                            আসসালামু আলাইকুম, আমি <span id="hero-name-highlight" class="gradient-orange">ইশরাক হোসেন মিরাজ</span>
+                        </h1>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                            <span id="hero-role-badge" class="px-3 py-1 rounded-lg bg-orange-500/15 border border-orange-500/35 text-orange-400 text-xs font-bold">
+                                Founder &amp; CEO
+                            </span>
+                            <span id="hero-company-tagline" class="text-sm sm:text-base font-bold text-slate-200">
+                                SMM GROW BD • Digital Marketing &amp; Automation
+                            </span>
+                        </div>
+                    </div>
+
+                    <p id="hero-bio" class="text-slate-300/90 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        আমি <strong class="text-orange-400">SMM GROW BD</strong>-এর প্রতিষ্ঠাতা ও প্রধান নির্বাহী কর্মকর্তা (CEO)। আধুনিক প্রযুক্তি, রিয়েল ডেটা এবং স্মার্ট অটোমেশনের মাধ্যমে বাংলাদেশের উদ্যোক্তা, কন্টেন্ট ক্রিয়েটর ও ব্র্যান্ডগুলোর সোশ্যাল মিডিয়া গ্রোথ নিশ্চিত করতে কাজ করছি।
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="#about" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-xl shadow-orange-500/25 flex items-center gap-2 transition transform hover:-translate-y-0.5">
+                            <span>আমাদের সম্পর্কে</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#company" class="px-6 py-3.5 rounded-2xl glass-card hover:border-orange-500/50 text-slate-100 font-semibold text-sm flex items-center gap-2">
+                            <span>কোম্পানি সমূহ</span>
+                            <i class="fa-solid fa-building text-xs text-orange-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- Dedicated Quick Action Buttons (Website Page, Help Center, Personal Facebook) -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                        <a id="btn-hero-website" href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-card hover:border-orange-500/50 text-xs font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-globe text-orange-400"></i>
+                            <span>ওয়েবসাইট পেজ</span>
+                        </a>
+                        <a id="btn-hero-help" href="https://smmgrowbd.com/support" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-card hover:border-emerald-500/50 text-xs font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-headset text-emerald-400"></i>
+                            <span>হেল্প সেন্টার</span>
+                        </a>
+                        <a id="btn-hero-fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-card hover:border-blue-500/50 text-xs font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-brands fa-facebook text-blue-400"></i>
+                            <span>পার্সোনাল ফেসবুক</span>
+                        </a>
+                    </div>
+
+                    <!-- 4-Card Stats Bar -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="glass-card p-4 rounded-2xl text-center">
+                            <div id="stat-1-val" class="text-xl sm:text-2xl font-extrabold text-orange-400">50K+</div>
+                            <div id="stat-1-lbl" class="text-xs text-slate-400 mt-0.5">সন্তুষ্ট গ্রাহক</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-2xl text-center">
+                            <div id="stat-2-val" class="text-xl sm:text-2xl font-extrabold text-amber-400">10M+</div>
+                            <div id="stat-2-lbl" class="text-xs text-slate-400 mt-0.5">সম্পন্ন অর্ডার</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-2xl text-center">
+                            <div id="stat-3-val" class="text-xl sm:text-2xl font-extrabold text-emerald-400">24/7</div>
+                            <div id="stat-3-lbl" class="text-xs text-slate-400 mt-0.5">লাইভ সাপোর্ট</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-2xl text-center">
+                            <div id="stat-4-val" class="text-xl sm:text-2xl font-extrabold text-sky-400">99.9%</div>
+                            <div id="stat-4-lbl" class="text-xs text-slate-400 mt-0.5">আপটাইম গ্যারান্টি</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Floating Up-Down Portrait Frame with Floating Badges -->
+                <div class="lg:col-span-5 flex justify-center reveal-up visible">
+                    <div class="relative w-full max-w-sm sm:max-w-[23rem] animate-float">
+                        <!-- Glow Behind Frame -->
+                        <div class="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-orange-500/35 via-amber-500/20 to-indigo-500/25 blur-2xl"></div>
+
+                        <!-- Top-Right Floating Brand Card -->
+                        <div class="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-card bg-[#0c1324]/90 border border-orange-500/35 shadow-2xl absolute -top-5 -right-6 z-20 animate-float-delay">
+                            <div class="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-base">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <p id="float-badge-title" class="text-xs font-extrabold text-white">SMM GROW BD</p>
+                                <p id="float-badge-sub" class="text-[10px] text-orange-400 font-semibold">Official Platform</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Social Icons Around Frame -->
+                        <a id="float-fb-icon" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full glass-card bg-[#0c1324]/90 border border-blue-500/40 text-blue-400 flex items-center justify-center shadow-lg absolute top-1/3 -left-5 z-20 hover:scale-110 transition">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a id="float-ig-icon" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full glass-card bg-[#0c1324]/90 border border-pink-500/40 text-pink-400 flex items-center justify-center shadow-lg absolute top-1/2 -right-5 z-20 hover:scale-110 transition">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+
+                        <!-- Main Portrait Card -->
+                        <div class="relative glass-card p-3.5 rounded-[2rem] border border-orange-500/30 shadow-2xl">
+                            <div class="relative overflow-hidden rounded-[1.55rem] aspect-[4/5] bg-slate-900">
+                                <!-- Shimmer Skeleton Loader before Supabase/Image resolves -->
+                                <div id="hero-photo-skeleton" class="absolute inset-0 bg-slate-800/80 animate-pulse flex items-center justify-center">
+                                    <i class="fa-solid fa-circle-notch fa-spin text-orange-400 text-2xl"></i>
+                                </div>
+                                <img id="hero-main-photo" src="" onerror="this.onerror=null; this.src='https://placehold.co/600x750/0f172a/f97316?text=Eshrak+Miraz'; document.getElementById('hero-photo-skeleton')?.classList.add('hidden');" onload="document.getElementById('hero-photo-skeleton')?.classList.add('hidden'); this.classList.remove('opacity-0');" alt="ইশরাক হোসেন মিরাজ" class="w-full h-full object-cover object-center opacity-0 transition-opacity duration-500">
+                                <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#070b14] via-[#070b14]/55 to-transparent"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Left Floating Live Support Pill -->
+                        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl glass-card bg-[#0c1324]/95 border border-emerald-500/35 shadow-2xl absolute -bottom-5 -left-3 sm:-left-6 z-20 animate-float-delay">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-extrabold text-white">24/7 Live Support</p>
+                                <p class="text-[10px] text-emerald-400 font-semibold">Instant Order Delivery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="relative z-10 py-16 md:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center space-y-2 reveal-up">
+                <span class="section-pill"><i class="fa-solid fa-user-tie"></i> ABOUT ME</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">আমার সম্পর্কে</h2>
+                <p class="text-slate-400 text-sm max-w-2xl mx-auto">ডিজিটাল মার্কেটিং ও স্মার্ট অটোমেশন প্রযুক্তির মাধ্যমে আধুনিক অনলাইন ব্র্যান্ডিং নেতৃত্ব</p>
+            </div>
+
+            <!-- Two Column Bio + Executive Profile -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Bio -->
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl space-y-6 reveal-up">
+                    <h3 class="text-xl sm:text-2xl font-bold text-white">ডিজিটাল মার্কেটিং ও অটোমেশন প্রযুক্তিতে আধুনিক নেতৃত্ব</h3>
+                    <p id="about-detailed-bio" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        প্রযুক্তি, উদ্ভাবন এবং ডিজিটাল মার্কেটিং ইন্ডাস্ট্রিতে নিজস্ব স্বকীয়তা নিয়ে কাজ করার দৃঢ় প্রত্যয়ে আমার এই যাত্রা শুরু। আমি বাংলাদেশের তরুণ উদ্যোক্তা ও ডিজিটাল ক্রিয়েটরদের জন্য একটি নিরাপদ ও বিশ্বস্ত প্ল্যাটফর্ম গড়ে তুলতে প্রতিশ্রুতিবদ্ধ। SMM GROW BD-এর মাধ্যমে আমরা হাজারো ক্লায়েন্টের অনলাইন উপস্থিতি শক্তিশালী করছি।
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/5">
+                            <i class="fa-solid fa-circle-check text-orange-400 text-base"></i>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">বিশ্বস্ত SMM সার্ভিস</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/5">
+                            <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">১০০% নিরাপদ ও রিয়েল সার্ভিস</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/5">
+                            <i class="fa-solid fa-circle-check text-amber-400 text-base"></i>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">২৪/৭ ডেডিকেটেড সাপোর্ট</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/5">
+                            <i class="fa-solid fa-circle-check text-sky-400 text-base"></i>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">স্বয়ংক্রিয় API ইন্টিগ্রেশন</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Executive Profile Card -->
+                <div class="lg:col-span-5 glass-card p-6 sm:p-8 rounded-3xl border border-orange-500/25 space-y-5 reveal-up">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-orange-400 flex items-center gap-2">
+                            <i class="fa-solid fa-id-badge"></i> Executive Profile
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">Verified</span>
+                    </div>
+
+                    <div class="space-y-3.5 text-sm">
+                        <div class="flex items-center justify-between py-2 border-b border-white/5">
+                            <span class="text-slate-400">পূর্ণ নাম</span>
+                            <span id="exec-full-name" class="font-bold text-white">Eshrak Hossan Miraz</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-white/5">
+                            <span class="text-slate-400">পদবী</span>
+                            <span id="exec-role" class="font-bold text-orange-400">CEO &amp; Founder</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-white/5">
+                            <span class="text-slate-400">অবস্থান</span>
+                            <span id="exec-location" class="font-semibold text-slate-200">Feni, Bangladesh</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-white/5">
+                            <span class="text-slate-400">প্রতিষ্ঠান</span>
+                            <span id="exec-company" class="font-bold text-amber-400">SMM GROW BD</span>
+                        </div>
+                    </div>
+
+                    <!-- Personal Social Links -->
+                    <div class="pt-2">
+                        <p class="text-xs text-slate-400 mb-3">পার্সোনাল সোশ্যাল মিডিয়া প্রোফাইল:</p>
+                        <div class="grid grid-cols-4 gap-2.5">
+                            <a id="exec-fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-400 flex items-center justify-center transition">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            <a id="exec-ig" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-pink-400 flex items-center justify-center transition">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a id="exec-wa" href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 flex items-center justify-center transition">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                            <a id="exec-tg" href="https://t.me" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 flex items-center justify-center transition">
+                                <i class="fa-brands fa-telegram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Column Mission, Vision, Values -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-up">
+                <div class="glass-card p-6 rounded-3xl space-y-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400">OUR MISSION</span>
+                    <h4 class="text-lg font-bold text-white">আমাদের লক্ষ্য (Mission)</h4>
+                    <p id="about-mission" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        বাংলাদেশের তরুণ উদ্যোক্তা এবং কনটেন্ট ক্রিয়েটরদের জন্য সহজ, সাশ্রয়ী এবং শতভাগ নির্ভরযোগ্য Social Media Marketing সমাধান নিশ্চিত করা।
+                    </p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl space-y-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">OUR VISION</span>
+                    <h4 class="text-lg font-bold text-white">আমাদের ভিশন (Vision)</h4>
+                    <p id="about-vision" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        বাংলাদেশকে দক্ষিণ এশিয়ার অন্যতম সেরা Digital Marketing এবং Automation হাব হিসেবে গড়ে তোলা ও আন্তর্জাতিক মানের সেবা প্রদান করা।
+                    </p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl space-y-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">OUR VALUES</span>
+                    <h4 class="text-lg font-bold text-white">আমাদের মূল্যবোধ (Values)</h4>
+                    <p id="about-values" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        সততা, দ্রুত সেবা, স্বচ্ছতা, গ্রাহক সন্তুষ্টি এবং বিশ্বমানের নিরাপত্তা—এই পাঁচটি নীতির ওপর ভিত্তি করে আমাদের প্রতিটি কার্যক্রম পরিচালিত হয়।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WHY CHOOSE US & COMPANY / BRANDS SECTION -->
+    <section id="company" class="relative z-10 py-16 md:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            <!-- Why Choose Us -->
+            <div class="space-y-10">
+                <div class="text-center space-y-2 reveal-up">
+                    <span class="section-pill"><i class="fa-solid fa-star"></i> WHY CHOOSE US</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">কেন আমাদের নির্বাচন করবেন?</h2>
+                    <p class="text-slate-400 text-sm max-w-2xl mx-auto">আমরা শুধু একটি SMM Panel নই, বরং একটি সম্পূর্ণ Digital Growth Platform</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-up">
+                    <div class="glass-card p-6 rounded-3xl space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">দ্রুত ডেলিভারি</h4>
+                        <p class="text-xs sm:text-sm text-slate-400">অর্ডার কনফার্ম হওয়ার সাথে সাথেই স্বয়ংক্রিয়ভাবে রিয়েল-টাইম ডেলিভারি শুরু হয়।</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">নিরাপদ প্ল্যাটফর্ম</h4>
+                        <p class="text-xs sm:text-sm text-slate-400">SSL সুরক্ষা ও এনক্রিপ্টেড সিস্টেমের মাধ্যমে আপনার অ্যাকাউন্ট থাকে ১০০% সুরক্ষিত।</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">২৪/৭ সাপোর্ট</h4>
+                        <p class="text-xs sm:text-sm text-slate-400">আমাদের অভিজ্ঞ সাপোর্ট টিম দিন-রাত ২৪ ঘণ্টা আপনার যেকোনো সহায়তায় প্রস্তুত।</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">সাশ্রয়ী মূল্য</h4>
+                        <p class="text-xs sm:text-sm text-slate-400">রিসেলার এবং সরাসরি গ্রাহকদের জন্য সবচেয়ে কম রেটে প্রিমিয়াম কোয়ালিটি সার্ভিস।</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">AI Powered System</h4>
+                        <p class="text-xs sm:text-sm text-slate-400">স্মার্ট অটোমেশন এবং API ইন্টিগ্রেশনের মাধ্যমে ঝামেলাহীন অর্ডার প্রসেসিং।</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">নিয়মিত আপডেট</h4>
+                        <p class="text-xs sm:text-sm text-slate-400">নতুন ফিচার, নতুন সোশ্যাল মিডিয়া সার্ভিস এবং উন্নত সিস্টেম নিয়মিত যুক্ত হচ্ছে।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Our Brands (SMM GROW BD Flagship + Future Expandable) -->
+            <div class="space-y-10">
+                <div class="text-center space-y-2 reveal-up">
+                    <span class="section-pill"><i class="fa-solid fa-building-shield"></i> OUR BRAND</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">আমাদের প্রতিষ্ঠান</h2>
+                    <p class="text-slate-400 text-sm">ইশরাক হোসেন মিরাজ-এর নেতৃত্বে পরিচালিত বিশ্বস্ত Digital Marketing Platform</p>
+                </div>
+
+                <div id="brands-container" class="grid grid-cols-1 lg:grid-cols-1 gap-8 max-w-4xl mx-auto reveal-up">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVICES SECTION -->
+    <section id="services" class="relative z-10 py-16 md:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center space-y-2 reveal-up">
+                <span class="section-pill"><i class="fa-solid fa-layer-group"></i> OUR SERVICES</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">আমাদের জনপ্রিয় সার্ভিস</h2>
+                <p class="text-slate-400 text-sm max-w-2xl mx-auto">সকল জনপ্রিয় Social Media Platform-এর জন্য দ্রুত, নিরাপদ এবং রিয়েল Digital Marketing Services</p>
+            </div>
+
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-up">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. OFFICIAL MOBILE APP, PORTFOLIO, JOURNEY, TESTIMONIALS & TEAM -->
+    <section id="platform" class="relative z-10 py-16 md:py-24 border-t border-white/5 space-y-24">
+        <!-- Official Mobile App Showcase -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-up">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-10 border border-orange-500/25 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="section-pill"><i class="fa-solid fa-mobile-screen-button"></i> OFFICIAL MOBILE APP</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">SMM GROW BD Mobile App</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        এখন আপনার Android ডিভাইস থেকেই আরও সহজে অর্ডার ম্যানেজ করুন, ব্যালেন্স অ্যাড করুন, লাইভ ট্র্যাকিং দেখুন এবং ২৪/৭ সাপোর্ট পান আমাদের অফিসিয়াল মোবাইল অ্যাপে।
+                    </p>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-bolt text-orange-400"></i> এক-ক্লিকে দ্রুত অর্ডার প্লেসমেন্ট</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-bell text-amber-400"></i> রিয়েল-টাইম অর্ডার স্ট্যাটাস নোটিফিকেশন</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-wallet text-emerald-400"></i> বিকাশ ও নগদে ইনস্ট্যান্ট ফান্ড ডিপোজিট</li>
+                    </ul>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a id="app-download-btn" href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-lg shadow-orange-500/20 flex items-center gap-2.5 transition">
+                            <i class="fa-brands fa-android text-lg"></i>
+                            <span>Android App Download</span>
+                        </a>
+                        <a id="app-help-btn" href="https://smmgrowbd.com/support" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl glass-card hover:border-emerald-500/40 text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-life-ring text-emerald-400"></i>
+                            <span>হেল্প সেন্টার</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Assistant Mock Card -->
+                <div class="lg:col-span-6">
+                    <div class="glass-card bg-[#090f1d]/90 rounded-3xl p-5 border border-white/10 space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-white">SMM GROW BD Smart Assistant</p>
+                                    <p class="text-[10px] text-emerald-400">● Online • 24/7 Instant Help</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[10px] text-slate-400">v2.5 Pro</span>
+                        </div>
+                        <div id="ai-chat-box" class="space-y-3 text-xs min-h-[120px]">
+                            <div class="p-3 rounded-2xl bg-white/5 text-slate-200 max-w-[85%]">
+                                আসসালামু আলাইকুম! SMM GROW BD-তে স্বাগতম। আজ কীভাবে আপনাকে সাহায্য করতে পারি?
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="askMockBot('সার্ভিস রেট কত?')" class="px-3 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 text-[11px] font-semibold transition">সার্ভিস রেট কত?</button>
+                            <button onclick="askMockBot('কীভাবে ডিপোজিট করবো?')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-[11px] font-semibold transition">কীভাবে ডিপোজিট করবো?</button>
+                            <button onclick="askMockBot('সাপোর্ট লিংক দিন')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold transition">সাপোর্ট লিংক দিন</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Portfolio / Works -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 reveal-up">
+            <div class="text-center space-y-2">
+                <span class="section-pill"><i class="fa-solid fa-briefcase"></i> OUR WORKS</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">আমাদের পোর্টফোলিও</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-orange-400 uppercase">UI/UX &amp; DASHBOARD</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">● Live</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">SMM GROW BD Panel</h4>
+                    <p class="text-xs sm:text-sm text-slate-400">আধুনিক, দ্রুতগতির ও মোবাইল-ফ্রেন্ডলি অটোমেটেড SMM Panel Dashboard।</p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">Auto Order</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">Analytics</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">24/7 Live</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-sky-400 uppercase">AUTOMATION &amp; API</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400 text-[10px] font-bold">● Active</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">API Integration System</h4>
+                    <p class="text-xs sm:text-sm text-slate-400">রিসেলার এবং এজেন্সিদের জন্য স্বয়ংক্রিয় অর্ডার প্রসেসিং ও হাই-স্পিড API সিস্টেম।</p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">REST API</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">Reseller</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">Instant Sync</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-purple-400 uppercase">FINTECH &amp; PAYMENT</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400 text-[10px] font-bold">● Secure</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Automated Payment Gateway</h4>
+                    <p class="text-xs sm:text-sm text-slate-400">bKash, Nagad, Rocket ও আন্তর্জাতিক পেমেন্ট মেথডের স্বয়ংক্রিয় ভেরিফিকেশন।</p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">bKash</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">Nagad</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-slate-300">Auto Verify</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Story Timeline -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 reveal-up">
+            <div class="text-center space-y-2">
+                <span class="section-pill"><i class="fa-solid fa-route"></i> SUCCESS STORY</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">আমাদের যাত্রা</h2>
+            </div>
+
+            <div id="timeline-container" class="relative border-l-2 border-orange-500/40 ml-4 sm:ml-6 space-y-8 pl-6 sm:pl-8">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 reveal-up">
+            <div class="text-center space-y-2">
+                <span class="section-pill"><i class="fa-solid fa-quote-left"></i> TESTIMONIALS</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">গ্রাহকদের মতামত</h2>
+            </div>
+
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+
+        <!-- Leadership / Team -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 reveal-up">
+            <div class="text-center space-y-2">
+                <span class="section-pill"><i class="fa-solid fa-users"></i> LEADERSHIP</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">আমাদের টিম</h2>
+            </div>
+
+            <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BLOG & FAQ SECTION -->
+    <section id="blog" class="relative z-10 py-16 md:py-24 border-t border-white/5 space-y-20">
+        <!-- Latest Blog -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 reveal-up">
+            <div class="text-center space-y-2">
+                <span class="section-pill"><i class="fa-solid fa-newspaper"></i> LATEST INSIGHTS</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">সর্বশেষ ব্লগ</h2>
+            </div>
+
+            <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 reveal-up">
+            <div class="text-center space-y-2">
+                <span class="section-pill"><i class="fa-solid fa-circle-question"></i> FAQ</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">সাধারণ প্রশ্ন ও উত্তর</h2>
+            </div>
+
+            <div id="faq-container" class="space-y-3">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT & FOOTER SECTION -->
+    <footer id="contact" class="relative z-10 border-t border-white/10 pt-16 pb-10 bg-[#050810]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Contact Action Card -->
+            <div class="glass-card rounded-[2rem] p-6 sm:p-10 border border-orange-500/25 text-center space-y-6 reveal-up">
+                <span class="section-pill"><i class="fa-solid fa-paper-plane"></i> CONTACT &amp; SUPPORT</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">সরাসরি যোগাযোগ ও হেল্প সেন্টার</h2>
+                <p id="footer-bio" class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                    SMM GROW BD-এর যেকোনো সার্ভিস, রিসেলার অ্যাকাউন্ট অথবা বিজনেস পরামর্শের জন্য সরাসরি আমাদের অফিশিয়াল ওয়েবসাইট, হেল্প সেন্টার কিংবা পার্সোনাল ফেসবুক প্রোফাইলে যোগাযোগ করুন।
+                </p>
+
+                <!-- Dedicated Link Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+                    <a id="footer-btn-web" href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-lg shadow-orange-500/20 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>ওয়েবসাইট পেজ (SMM GROW BD)</span>
+                    </a>
+                    <a id="footer-btn-help" href="https://smmgrowbd.com/support" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl glass-card hover:border-emerald-500/50 text-emerald-300 font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>হেল্প সেন্টার</span>
+                    </a>
+                    <a id="footer-btn-fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl glass-card hover:border-blue-500/50 text-blue-300 font-bold text-sm flex items-center gap-2">
+                        <i class="fa-brands fa-facebook"></i>
+                        <span>পার্সোনাল ফেসবুক</span>
+                    </a>
+                    <a id="footer-btn-wa" href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl glass-card hover:border-green-500/50 text-green-300 font-bold text-sm flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>WhatsApp সাপোর্ট</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-slate-400 border-t border-white/10 pt-8">
+                <div class="space-y-2">
+                    <p id="footer-owner-title" class="text-base font-extrabold text-white">ইশরাক হোসেন মিরাজ</p>
+                    <p>Founder &amp; CEO of SMM GROW BD • Building next-generation digital marketing infrastructure for Bangladesh.</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="font-bold text-slate-200">দ্রুত লিংক</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#home" class="hover:text-orange-400">হোম</a>
+                        <a href="#about" class="hover:text-orange-400">আমার সম্পর্কে</a>
+                        <a href="#company" class="hover:text-orange-400">কোম্পানি</a>
+                        <a href="#services" class="hover:text-orange-400">সেবা</a>
+                        <a href="#platform" class="hover:text-orange-400">প্ল্যাটফর্ম</a>
+                        <a href="#blog" class="hover:text-orange-400">ব্লগ</a>
+                    </div>
+                </div>
+                <div class="space-y-1.5 md:text-right">
+                    <p class="font-bold text-slate-200">যোগাযোগের ঠিকানা</p>
+                    <p id="footer-loc-text"><i class="fa-solid fa-location-dot text-orange-400 mr-1"></i> Feni, Bangladesh</p>
+                    <p id="footer-email-text"><i class="fa-solid fa-envelope text-orange-400 mr-1"></i> contact@smmgrowbd.com</p>
+                </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-500 pt-4 border-t border-white/5">
+                &copy; <span id="year-span">2026</span> <span id="footer-copy-name" class="text-slate-300 font-semibold">ইশরাক হোসেন মিরাজ</span> • SMM GROW BD. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- BLOG READER MODAL -->
+    <div id="blog-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card bg-[#0b1120] rounded-3xl p-6 sm:p-8 max-w-xl w-full border border-white/15 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span id="blog-modal-cat" class="text-xs font-bold text-orange-400 uppercase">Category</span>
+                <button onclick="closeBlogModal()" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <h3 id="blog-modal-title" class="text-xl font-extrabold text-white">Blog Title</h3>
+            <p id="blog-modal-content" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL (Clean UI - No Password Hint Text) -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card bg-[#0b1120] rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-white/15 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-orange-400"></i> এডমিন লগইন
+                </h3>
+                <button onclick="closeAdminLogin()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">কন্ট্রোল প্যানেলে প্রবেশ করতে আপনার সিকিউরিটি পাসওয়ার্ড দিন।</p>
+            <div class="space-y-3">
+                <input type="password" id="admin-pass-input" placeholder="পাসওয়ার্ড লিখুন..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-orange-500">
+                <button onclick="verifyAdmin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm transition shadow-lg shadow-orange-500/25">
+                    প্রবেশ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPREHENSIVE A-TO-Z ADMIN DASHBOARD MODAL -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md overflow-y-auto p-2 sm:p-5">
+        <div class="max-w-6xl mx-auto glass-card bg-[#090e1a] rounded-3xl border border-white/15 shadow-2xl overflow-hidden my-3">
+            <!-- Top Header -->
+            <div class="p-4 sm:p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 bg-slate-900/90">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-orange-400"></i> A-to-Z এডমিন কন্ট্রোল প্যানেল
+                    </h2>
+                    <p id="db-status-indicator" class="text-xs text-emerald-400 mt-0.5 font-medium">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Supabase &amp; Live Preview Connected
+                    </p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button id="btn-save-all" onclick="saveAllChanges()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>সব পরিবর্তন সেভ করুন</span>
+                    </button>
+                    <button onclick="closeAdminDashboard()" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="flex overflow-x-auto gap-2 px-4 sm:px-6 py-3 bg-slate-950/70 border-b border-white/10 text-xs font-bold">
+                <button onclick="switchAdminTab('tab-photos')" data-tab="tab-photos" class="admin-tab-btn px-4 py-2 rounded-xl bg-orange-500 text-white whitespace-nowrap">১. ব্র্যান্ড লোগো ও ছবি</button>
+                <button onclick="switchAdminTab('tab-profile')" data-tab="tab-profile" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap">২. প্রোফাইল ও বাটন লিংক</button>
+                <button onclick="switchAdminTab('tab-brands')" data-tab="tab-brands" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap">৩. প্রতিষ্ঠান ও সার্ভিস</button>
+                <button onclick="switchAdminTab('tab-team')" data-tab="tab-team" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap">৪. যাত্রা, টিম ও রিভিউ</button>
+                <button onclick="switchAdminTab('tab-blog')" data-tab="tab-blog" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap">৫. ব্লগ ও FAQ</button>
+                <button onclick="switchAdminTab('tab-db')" data-tab="tab-db" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap">৬. ডাটাবেজ ও পাসওয়ার্ড</button>
+            </div>
+
+            <!-- Admin Tab Contents -->
+            <div class="p-4 sm:p-6 max-h-[74vh] overflow-y-auto space-y-6 text-xs">
+
+                <!-- TAB 1: LOGO & PHOTOS -->
+                <div id="tab-photos" class="admin-tab-panel space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Top-Left Navbar Logo Upload & URL -->
+                        <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                            <h3 class="text-sm font-bold text-orange-400">বাম পাশের নেভবার লোগো পরিবর্তন করুন</h3>
+                            <div class="flex items-start gap-4">
+                                <img id="admin-logo-preview" src="" alt="Logo Preview" class="hidden w-16 h-16 rounded-2xl object-cover border border-orange-500/40 shrink-0">
+                                <div class="flex-1 space-y-2.5">
+                                    <div>
+                                        <label class="block text-[11px] text-slate-400 mb-1">ডিভাইস থেকে ফাইল আপলোড (Supabase Storage / Local):</label>
+                                        <input type="file" id="inp-logo-file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full p-2 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-orange-300 mb-1">অথবা সরাসরি ছবির লিংক পেস্ট করুন:</label>
+                                        <input type="url" id="inp-logo-url" oninput="handleLogoUrlInput(this.value)" onchange="handleLogoUrlInput(this.value)" placeholder="অথবা সরাসরি লোগো ছবির লিংক পেস্ট করুন (https://...)" class="w-full p-2.5 rounded-xl bg-slate-950 border border-orange-500/30 focus:border-orange-500 focus:outline-none text-white">
+                                    </div>
+                                    <button type="button" onclick="removeLogoImage()" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition">লোগো ছবি মুছুন</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div>
+                                    <label class="block text-slate-400 mb-1">নেভবার প্রধান নাম</label>
+                                    <input type="text" id="inp-navTitle" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">নেভবার সাব-টাইটেল</label>
+                                    <input type="text" id="inp-navSub" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Hero Portrait Upload & URL -->
+                        <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                            <h3 class="text-sm font-bold text-orange-400">প্রধান বড় হিরো ছবি (Hero Portrait) পরিবর্তন করুন</h3>
+                            <div class="flex items-start gap-4">
+                                <img id="admin-hero-preview" src="" alt="Hero Preview" class="w-20 h-24 rounded-2xl object-cover border-2 border-orange-500/50 shrink-0">
+                                <div class="flex-1 space-y-2.5">
+                                    <div>
+                                        <label class="block text-[11px] text-slate-400 mb-1">ডিভাইস থেকে ফাইল আপলোড (Supabase Storage / Local):</label>
+                                        <input type="file" id="inp-hero-file" accept="image/*" onchange="handleHeroUpload(event)" class="w-full p-2 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-orange-300 mb-1">অথবা সরাসরি ছবির লিংক পেস্ট করুন (Supabase / Web URL):</label>
+                                        <input type="url" id="inp-hero-url" oninput="handleHeroUrlInput(this.value)" onchange="handleHeroUrlInput(this.value)" placeholder="অথবা সরাসরি হিরো ছবির লিংক পেস্ট করুন (https://...)" class="w-full p-2.5 rounded-xl bg-slate-950 border border-orange-500/30 focus:border-orange-500 focus:outline-none text-white">
+                                    </div>
+                                    <p class="text-[11px] text-slate-400">ছবি সিলেক্ট করলে বা লিংক পেস্ট করলেই লাইভ প্রিভিউতে আপডেট হয়ে যাবে। উপরে <strong>"সব পরিবর্তন সেভ করুন"</strong> বাটনে ক্লিক করলে স্থায়ীভাবে সেভ হবে।</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PROFILE, BIO, STATS & DEDICATED LINK BUTTONS -->
+                <div id="tab-profile" class="admin-tab-panel hidden space-y-6">
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">হিরো ও ব্যক্তিগত তথ্য</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-slate-400 mb-1">নাম (বাংলা)</label>
+                                <input type="text" id="inp-nameBn" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">পূর্ণ নাম (ইংরেজি)</label>
+                                <input type="text" id="inp-nameEn" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">পদবী (Role)</label>
+                                <input type="text" id="inp-role" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">অবস্থান (Location)</label>
+                                <input type="text" id="inp-location" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">হিরো বায়ো (সংক্ষিপ্ত পরিচিতি)</label>
+                            <textarea id="inp-heroBio" rows="2" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">আমার সম্পর্কে বিস্তারিত বায়ো</label>
+                            <textarea id="inp-aboutBio" rows="3" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-slate-400 mb-1">সন্তুষ্ট গ্রাহক</label>
+                                <input type="text" id="inp-stat1" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">সম্পন্ন অর্ডার</label>
+                                <input type="text" id="inp-stat2" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">লাইভ সাপোর্ট</label>
+                                <input type="text" id="inp-stat3" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">আপটাইম গ্যারান্টি</label>
+                                <input type="text" id="inp-stat4" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dedicated Buttons URL Editor -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-orange-500/20 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">ওয়েবসাইট পেজ, হেল্প সেন্টার ও পার্সোনাল সোশ্যাল লিংক</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-slate-400 mb-1">ওয়েবসাইট পেজ URL (SMM GROW BD)</label>
+                                <input type="url" id="inp-webUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">হেল্প সেন্টার URL</label>
+                                <input type="url" id="inp-helpUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">পার্সোনাল ফেসবুক অ্যাকাউন্ট URL</label>
+                                <input type="url" id="inp-fbUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">পার্সোনাল ইনস্টাগ্রাম URL</label>
+                                <input type="url" id="inp-igUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">WhatsApp সাপোর্ট URL</label>
+                                <input type="url" id="inp-waUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">Telegram URL</label>
+                                <input type="url" id="inp-tgUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">অফিসিয়াল ইমেইল</label>
+                                <input type="email" id="inp-email" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">Android App Download URL</label>
+                                <input type="url" id="inp-appUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: BRANDS / WEBSITES & SERVICES (Expandable for future!) -->
+                <div id="tab-brands" class="admin-tab-panel hidden space-y-6">
+                    <!-- Add/Edit Brand or Website -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">প্রতিষ্ঠান / ওয়েবসাইট ম্যানেজার (ভবিষ্যতে নতুন ওয়েবসাইট যুক্ত করার সুবিধা)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="hidden" id="edit-brand-idx" value="-1">
+                            <input type="text" id="br-name" placeholder="প্রতিষ্ঠানের নাম (যেমন: SMM GROW BD)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="br-tag" placeholder="ট্যাগলাইন (যেমন: Trusted SMM Platform)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="br-rating" placeholder="রেটিং (যেমন: 4.9/5 Rating)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="url" id="br-url" placeholder="ওয়েবসাইট লিংক (https://...)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="url" id="br-help" placeholder="হেল্প সেন্টার লিংক (https://...)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="br-desc" placeholder="সংক্ষিপ্ত বিবরণ" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <button onclick="saveBrandItem()" class="sm:col-span-3 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold">প্রতিষ্ঠান / ওয়েবসাইট সেভ করুন</button>
+                        </div>
+                        <div id="admin-brands-list" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Add/Edit Services -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">সার্ভিস ম্যানেজার (নতুন সার্ভিস যোগ বা এডিট করুন)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="hidden" id="edit-srv-idx" value="-1">
+                            <input type="text" id="srv-title" placeholder="সার্ভিসের নাম (যেমন: Facebook)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="srv-icon" placeholder="আইকন ক্লাস (যেমন: fa-brands fa-facebook)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="srv-desc" placeholder="সার্ভিসের বিবরণ" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <button onclick="saveServiceItem()" class="sm:col-span-3 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold">সার্ভিস সেভ করুন</button>
+                        </div>
+                        <div id="admin-services-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: TIMELINE, TEAM & TESTIMONIALS -->
+                <div id="tab-team" class="admin-tab-panel hidden space-y-6">
+                    <!-- Team Manager -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">টিম মেম্বার ম্যানেজার</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="hidden" id="edit-tm-idx" value="-1">
+                            <input type="text" id="tm-name" placeholder="নাম" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="tm-role" placeholder="পদবী" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="tm-badge" placeholder="ব্যাজ (যেমন: EXECUTIVE)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="url" id="tm-fb" placeholder="Facebook URL" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="tm-bio" placeholder="সংক্ষিপ্ত পরিচিতি" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="file" id="tm-photo-file" accept="image/*" onchange="handleTeamPhoto(event)" class="p-2 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                            <input type="url" id="tm-photo-url" placeholder="অথবা সরাসরি ছবির লিংক পেস্ট করুন (https://...)" class="sm:col-span-3 p-2.5 rounded-xl bg-slate-950 border border-orange-500/30 focus:border-orange-500 focus:outline-none text-white">
+                            <button onclick="saveTeamItem()" class="sm:col-span-3 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold">টিম মেম্বার সেভ করুন</button>
+                        </div>
+                        <div id="admin-team-list" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Timeline Manager -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">আমাদের যাত্রা (Timeline) ম্যানেজার</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <input type="text" id="tl-year" placeholder="সাল (যেমন: 2026)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="tl-tag" placeholder="ট্যাগ (যেমন: MILESTONE)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="tl-title" placeholder="শিরোনাম" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="tl-desc" placeholder="বিবরণ" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <button onclick="addTimelineItem()" class="sm:col-span-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">নতুন মাইলস্টোন যোগ করুন</button>
+                        </div>
+                        <div id="admin-timeline-list" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Testimonials Manager -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">গ্রাহকদের মতামত (Reviews)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="rev-name" placeholder="গ্রাহকের নাম" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="rev-role" placeholder="পরিচয় (যেমন: Premium Client)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="rev-text" placeholder="মতামত লিখুন" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <button onclick="addReviewItem()" class="sm:col-span-3 py-2.5 rounded-xl bg-emerald-500 text-white font-bold">রিভিউ যোগ করুন</button>
+                        </div>
+                        <div id="admin-reviews-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: BLOG & FAQ -->
+                <div id="tab-blog" class="admin-tab-panel hidden space-y-6">
+                    <!-- Blog Manager -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">ব্লগ পোস্ট ম্যানেজার</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="bl-cat" placeholder="ক্যাটাগরি (যেমন: SMM Guide)" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="bl-title" placeholder="ব্লগ শিরোনাম" class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <textarea id="bl-content" rows="2" placeholder="বিস্তারিত লেখা..." class="sm:col-span-2 p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white"></textarea>
+                            <button onclick="addBlogItem()" class="sm:col-span-2 py-2.5 rounded-xl bg-orange-500 text-white font-bold">নতুন ব্লগ প্রকাশ করুন</button>
+                        </div>
+                        <div id="admin-blog-list" class="space-y-2"></div>
+                    </div>
+
+                    <!-- FAQ Manager -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">FAQ প্রশ্নোত্তর ম্যানেজার</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="faq-q" placeholder="প্রশ্ন..." class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <input type="text" id="faq-a" placeholder="উত্তর..." class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                            <button onclick="addFaqItem()" class="sm:col-span-2 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">FAQ যোগ করুন</button>
+                        </div>
+                        <div id="admin-faq-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: SUPABASE & SECURITY -->
+                <div id="tab-db" class="admin-tab-panel hidden space-y-6">
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">Supabase ক্লাউড সিঙ্ক ও পাসওয়ার্ড পরিবর্তন</h3>
+                        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-orange-500/20 text-[11px] text-slate-300 space-y-1">
+                            <p class="font-bold text-orange-400">Supabase টেবিল ও স্টোরেজ স্ট্যাটাস:</p>
+                            <p id="db-detailed-msg">ডাটাবেজ সংযোগ পরীক্ষা করা হচ্ছে...</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-slate-400 mb-1">Supabase Project URL</label>
+                                <input type="text" id="inp-sbUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">Supabase API Key</label>
+                                <input type="text" id="inp-sbKey" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">নতুন এডমিন পাসওয়ার্ড (পরিবর্তন করতে চাইলে লিখুন)</label>
+                            <input type="password" id="inp-newPass" placeholder="নতুন পাসওয়ার্ড..." class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default Supabase Configuration
+        let sbUrl = localStorage.getItem("smmgrowbd_sb_url") || "https://zlclqdsytgktutmuzdan.supabase.co";
+        let sbKey = localStorage.getItem("smmgrowbd_sb_key") || "sb_publishable_IAW_QbXEpTuxLUIoNXpZLQ_U9EGLMJC";
+        const SUPABASE_BUCKET = "Eshrak Hossan Miraz";
+        let supabaseClient = null;
+        let isSupabaseLive = false;
+        let lastDbMessage = "Connecting to Supabase...";
+
+        function updateDbStatusUI(isLive, msg) {
+            isSupabaseLive = isLive;
+            lastDbMessage = msg;
+            const indicator = document.getElementById("db-status-indicator");
+            const detailed = document.getElementById("db-detailed-msg");
+            if (indicator) {
+                indicator.className = isLive
+                    ? "text-xs text-emerald-400 mt-0.5 font-medium"
+                    : "text-xs text-amber-400 mt-0.5 font-medium";
+                indicator.innerHTML = isLive
+                    ? `<i class="fa-solid fa-circle-check mr-1"></i> ${msg}`
+                    : `<i class="fa-solid fa-triangle-exclamation mr-1"></i> ${msg}`;
+            }
+            if (detailed) {
+                detailed.textContent = msg;
+            }
+        }
+
+        function initSupabaseClient() {
+            try {
+                if (window.supabase && sbUrl && sbKey) {
+                    supabaseClient = window.supabase.createClient(sbUrl.trim(), sbKey.trim());
+                } else {
+                    supabaseClient = null;
+                }
+            } catch (e) {
+                console.warn("Supabase init skipped:", e);
+                supabaseClient = null;
+            }
+        }
+        initSupabaseClient();
+
+        // Complete Default State (Focused on Eshrak Hossan Miraz & SMM GROW BD)
+        let siteData = {
+            adminPass: "admin123",
+            navTitle: "ইশরাক হোসেন মিরাজ",
+            navSub: "SMM GROW BD",
+            logoImg: "",
+            heroPhoto: "https://placehold.co/600x750/0f172a/f97316?text=Eshrak+Hossan+Miraz",
+            nameBn: "ইশরাক হোসেন মিরাজ",
+            nameEn: "Eshrak Hossan Miraz",
+            role: "Founder & CEO",
+            location: "Feni, Bangladesh",
+            heroBio: "আমি SMM GROW BD-এর প্রতিষ্ঠাতা ও প্রধান নির্বাহী কর্মকর্তা (CEO)। আধুনিক প্রযুক্তি, রিয়েল ডেটা এবং স্মার্ট অটোমেশনের মাধ্যমে বাংলাদেশের উদ্যোক্তা, কন্টেন্ট ক্রিয়েটর ও ব্র্যান্ডগুলোর সোশ্যাল মিডিয়া গ্রোথ নিশ্চিত করতে কাজ করছি।",
+            aboutBio: "প্রযুক্তি, উদ্ভাবন এবং ডিজিটাল মার্কেটিং ইন্ডাস্ট্রিতে নিজস্ব স্বকীয়তা নিয়ে কাজ করার দৃঢ় প্রত্যয়ে আমার এই যাত্রা শুরু। আমি বাংলাদেশের তরুণ উদ্যোক্তা ও ডিজিটাল ক্রিয়েটরদের জন্য একটি নিরাপদ ও বিশ্বস্ত প্ল্যাটফর্ম গড়ে তুলতে প্রতিশ্রুতিবদ্ধ। SMM GROW BD-এর মাধ্যমে আমরা হাজারো ক্লায়েন্টের অনলাইন উপস্থিতি শক্তিশালী করছি।",
+            stat1: "50K+",
+            stat2: "10M+",
+            stat3: "24/7",
+            stat4: "99.9%",
+            webUrl: "https://smmgrowbd.com",
+            helpUrl: "https://smmgrowbd.com/support",
+            fbUrl: "https://facebook.com",
+            igUrl: "https://instagram.com",
+            waUrl: "https://wa.me/8801700000000",
+            tgUrl: "https://t.me",
+            email: "contact@smmgrowbd.com",
+            appUrl: "https://smmgrowbd.com",
+            brands: [
+                {
+                    name: "SMM GROW BD",
+                    tag: "Trusted Social Media Marketing Platform",
+                    rating: "4.9/5 Rating",
+                    url: "https://smmgrowbd.com",
+                    help: "https://smmgrowbd.com/support",
+                    desc: "বাংলাদেশের অন্যতম বিশ্বস্ত এবং দ্রুতগতির Social Media Marketing Platform। এখানে Facebook, Instagram, TikTok, YouTube, Telegram সহ সকল সোশ্যাল মিডিয়ার রিয়েল গ্রোথ ও প্রিমিয়াম SMM সার্ভিস পাওয়া যায়।"
+                }
+            ],
+            services: [
+                { title: "Facebook", icon: "fa-brands fa-facebook", desc: "Followers, Likes, Views, Page Monetization & Watchtime" },
+                { title: "Instagram", icon: "fa-brands fa-instagram", desc: "Real Followers, Reels Views, Story Views & Engagement" },
+                { title: "TikTok", icon: "fa-brands fa-tiktok", desc: "Followers, Likes, For-You Views & Viral Growth Boost" },
+                { title: "YouTube", icon: "fa-brands fa-youtube", desc: "Subscribers, 4000H Watch Time, Views & Monetization" },
+                { title: "Telegram", icon: "fa-brands fa-telegram", desc: "Channel Members, Group Members & Post Views" },
+                { title: "Spotify", icon: "fa-brands fa-spotify", desc: "Followers, Monthly Listeners & Playlist Plays" },
+                { title: "Website Traffic", icon: "fa-solid fa-globe", desc: "Real Visitors, Organic Geo Traffic & Analytics Boost" },
+                { title: "Meta Verified", icon: "fa-solid fa-circle-check", desc: "Blue Badge Verification Support & Profile Branding" }
+            ],
+            timeline: [
+                { year: "2023", tag: "FOUNDATION", title: "যাত্রা শুরু", desc: "প্রযুক্তি ও ডিজিটাল মার্কেটিং নিয়ে কাজ করার লক্ষ্য থেকে ডিজিটাল মার্কেটিং সেক্টরে প্রবেশ।" },
+                { year: "2024", tag: "FLAGSHIP LAUNCH", title: "SMM GROW BD চালু", desc: "বাংলাদেশের অন্যতম বিশ্বস্ত SMM Platform হিসেবে SMM GROW BD-এর আনুষ্ঠানিক যাত্রা শুরু।" },
+                { year: "2025", tag: "AUTOMATION", title: "স্মার্ট API ও ২৪/৭ সাপোর্ট", desc: "হাই-স্পিড অটোমেটেড অর্ডার ডেলিভারি ও ইনস্ট্যান্ট পেমেন্ট গেটওয়ে যুক্তকরণ।" },
+                { year: "2026", tag: "CORPORATE PORTAL", title: "অফিসিয়াল পোর্টাল ও সম্প্রসারণ", desc: "ইশরাক হোসেন মিরাজ-এর নেতৃত্বে ডিজিটাল সার্ভিস ও ব্র্যান্ড পোর্টালের আধুনিকায়ন।" }
+            ],
+            testimonials: [
+                { name: "তানভীর আহমেদ", role: "Content Creator", text: "SMM GROW BD থেকে নেওয়া সার্ভিসগুলো সত্যিই দারুণ! খুব দ্রুত ডেলিভারি এবং সাপোর্ট টিম অত্যন্ত আন্তরিক।" },
+                { name: "সাজিদুল ইসলাম", role: "Reseller Partner", text: "API ইন্টিগ্রেশন এবং রিসেলার রেটের দিক থেকে SMM GROW BD বাংলাদেশের সেরা প্ল্যাটফর্ম।" },
+                { name: "নুসরাত জাহান", role: "F-Commerce Entrepreneur", text: "আমার বিজনেস পেজের গ্রোথ ও এনগেজমেন্ট বৃদ্ধিতে SMM GROW BD দারুণ ভূমিকা রেখেছে।" }
+            ],
+            team: [
+                { name: "ইশরাক হোসেন মিরাজ", role: "Founder & CEO", badge: "EXECUTIVE", photo: "https://placehold.co/300x300/0f172a/f97316?text=Eshrak+Miraz", bio: "Digital Marketing Strategist & Founder of SMM GROW BD.", fb: "https://facebook.com" },
+                { name: "সাপোর্ট লিড টিম", role: "Customer Success", badge: "SUPPORT LEAD", photo: "https://placehold.co/300x300/0f172a/fb923c?text=Support", bio: "২৪/৭ গ্রাহক সেবা এবং তাৎক্ষণিক অর্ডার সমাধান নিশ্চিত করে।", fb: "https://facebook.com" },
+                { name: "টেকনিক্যাল টিম", role: "System & API Ops", badge: "ENGINEERING", photo: "https://placehold.co/300x300/0f172a/38bdf8?text=Tech+Ops", bio: "সার্ভার আপটাইম এবং অটোমেটেড ডেলিভারি সিস্টেম পরিচালনা করে।", fb: "https://facebook.com" },
+                { name: "মার্কেটিং টিম", role: "Growth Specialist", badge: "MARKETING", photo: "https://placehold.co/300x300/0f172a/34d399?text=Marketing", bio: "ডিজিটাল ব্র্যান্ডিং ও সোশ্যাল মিডিয়া ক্যাম্পেইন পরিচালনা করে।", fb: "https://facebook.com" }
+            ],
+            blogs: [
+                {
+                    cat: "SMM GUIDE",
+                    title: "Best SMM Panel Bangladesh 2026",
+                    content: "বাংলাদেশে নির্ভরযোগ্য এবং দ্রুতগতির SMM Panel নির্বাচন করা আপনার ডিজিটাল গ্রোথের জন্য অত্যন্ত গুরুত্বপূর্ণ। SMM GROW BD দিচ্ছে ২৪/৭ অটোমেটেড ডেলিভারি, বিকাশ/নগদ পেমেন্ট এবং রিয়েল এনগেজমেন্ট গ্যারান্টি।"
+                },
+                {
+                    cat: "FACEBOOK",
+                    title: "Facebook পেজ দ্রুত গ্রো করার টিপস",
+                    content: "নিয়মিত মানসম্মত রিলস আপলোড, সঠিক অডিয়েন্স টার্গেটিং এবং নিরাপদ বুস্টিং কৌশলের মাধ্যমে অল্প সময়েই আপনার ফেসবুক পেজে ফলোয়ার ও ওয়াচটাইম পূরণ করতে পারবেন।"
+                },
+                {
+                    cat: "BRANDING",
+                    title: "Meta Verified ব্লু ব্যাজ পাওয়ার উপায়",
+                    content: "আপনার প্রোফাইল বা পেজে টু-ফ্যাক্টর অথেনটিকেশন চালু রাখুন, আসল নাম ও স্পষ্ট প্রোফাইল ছবি ব্যবহার করুন এবং অফিশিয়াল ভেরিফিকেশন গাইডলাইন অনুসরণ করুন।"
+                }
+            ],
+            faqs: [
+                { q: "SMM GROW BD কী?", a: "SMM GROW BD হলো বাংলাদেশের একটি বিশ্বস্ত এবং স্বয়ংক্রিয় Social Media Marketing প্ল্যাটফর্ম, যেখান থেকে আপনি Facebook, Instagram, YouTube, TikTok সহ সকল সোশ্যাল মিডিয়া সার্ভিস নিতে পারবেন।" },
+                { q: "কীভাবে অর্ডার করবো?", a: "আমাদের ওয়েবসাইট ভিজিট করে ফ্রি অ্যাকাউন্ট খুলুন, বিকাশ বা নগদের মাধ্যমে ফান্ড অ্যাড করুন এবং পছন্দের সার্ভিস সিলেক্ট করে অর্ডার সাবমিট করুন।" },
+                { q: "অর্ডার ডেলিভারি হতে কত সময় লাগে?", a: "বেশিরভাগ সার্ভিস অর্ডার করার ১ থেকে ১০ মিনিটের মধ্যেই স্বয়ংক্রিয়ভাবে শুরু হয়ে যায়।" },
+                { q: "সাপোর্ট কীভাবে পাবো?", a: "আমাদের ওয়েবসাইটের হেল্প সেন্টার অথবা WhatsApp সাপোর্ট বাটনে ক্লিক করে ২৪/৭ সরাসরি কথা বলতে পারবেন।" }
+            ]
+        };
+
+        let tempTeamPhoto = "";
+
+        // Toast Helper
+        function showToast(msg, isError = false) {
+            const box = document.getElementById("toast-box");
+            const txt = document.getElementById("toast-msg");
+            const icon = document.getElementById("toast-icon");
+            txt.textContent = msg;
+            icon.className = isError
+                ? "fa-solid fa-circle-exclamation text-red-400 text-lg"
+                : "fa-solid fa-circle-check text-emerald-400 text-lg";
+            box.classList.remove("hidden");
+            setTimeout(() => box.classList.remove("translate-y-4", "opacity-0"), 10);
+            setTimeout(() => {
+                box.classList.add("translate-y-4", "opacity-0");
+                setTimeout(() => box.classList.add("hidden"), 300);
+            }, 3400);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        }
+
+        // Mock AI Assistant Interaction
+        function askMockBot(question) {
+            const box = document.getElementById("ai-chat-box");
+            let reply = "আমাদের ওয়েবসাইট ভিজিট করে বিস্তারিত দেখুন অথবা হেল্প সেন্টারে যোগাযোগ করুন।";
+            if (question.includes("রেট")) {
+                reply = "আমাদের সার্ভিস রেট শুরু মাত্র ১০ টাকা থেকে! রিসেলারদের জন্য বিশেষ ডিসকাউন্ট রয়েছে।";
+            } else if (question.includes("ডিপোজিট")) {
+                reply = "আপনি বিকাশ, নগদ ও রকেটের মাধ্যমে ২৪ ঘণ্টা অটোমেটিক ফান্ড অ্যাড করতে পারবেন।";
+            } else if (question.includes("সাপোর্ট")) {
+                reply = "আমাদের হেল্প সেন্টার ও WhatsApp সাপোর্ট ২৪/৭ খোলা আছে। নিচের বাটনে ক্লিক করে সরাসরি মেসেজ দিন।";
+            }
+            box.innerHTML += `
+                <div class="p-2.5 rounded-2xl bg-orange-500/20 text-orange-200 ml-auto max-w-[80%] text-right">${question}</div>
+                <div class="p-3 rounded-2xl bg-white/5 text-slate-200 max-w-[85%]">${reply}</div>
+            `;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // Cache-Busting Helper for External HTTP/HTTPS URLs (ensures fresh image across browsers & incognito)
+        function applyCacheBust(url) {
+            if (!url || typeof url !== "string") return "";
+            const clean = url.trim();
+            if (!clean || clean.startsWith("data:") || clean.startsWith("blob:")) return clean;
+            // Remove any previous _cb timestamp param to keep URL clean
+            const baseUrl = clean.replace(/([?&])_cb=\d+(&|$)/, (match, p1, p2) => (p1 === "?" && p2 === "&") ? "?" : (p2 === "&" ? "&" : ""));
+            const sep = baseUrl.includes("?") ? "&" : "?";
+            return `${baseUrl}${sep}_cb=${Date.now()}`;
+        }
+
+        // Image Compression Helper (Fallback when Storage Bucket isn't available)
+        function compressImage(file, maxW, maxH, cb) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    const scale = Math.min(maxW / img.width, maxH / img.height, 1);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    cb(canvas.toDataURL("image/jpeg", 0.85));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Upload File Directly to Supabase Storage Bucket (with graceful Base64 fallback)
+        async function uploadToSupabaseOrFallback(file, prefix, maxW, maxH, cb) {
+            if (supabaseClient) {
+                try {
+                    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+                    const filePath = `${prefix}_${Date.now()}.${ext}`;
+                    const { data, error } = await supabaseClient.storage
+                        .from(SUPABASE_BUCKET)
+                        .upload(filePath, file, { cacheControl: "3600", upsert: true });
+
+                    if (!error && data) {
+                        const { data: pubData } = supabaseClient.storage
+                            .from(SUPABASE_BUCKET)
+                            .getPublicUrl(filePath);
+                        if (pubData && pubData.publicUrl) {
+                            cb(pubData.publicUrl, true);
+                            return;
+                        }
+                    } else if (error) {
+                        console.warn("Supabase Storage upload fallback to compressed Base64:", error.message);
+                    }
+                } catch (err) {
+                    console.warn("Storage upload exception, using fallback:", err);
+                }
+            }
+            compressImage(file, maxW, maxH, (b64) => cb(b64, false));
+        }
+
+        // Upload Top-Left Logo (File & Direct URL)
+        function handleLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            showToast("লোগো আপলোড হচ্ছে...");
+            uploadToSupabaseOrFallback(file, "logo", 240, 240, (finalUrl, fromCloud) => {
+                siteData.logoImg = finalUrl;
+                document.getElementById("inp-logo-url").value = fromCloud ? finalUrl : "";
+                const prev = document.getElementById("admin-logo-preview");
+                prev.src = applyCacheBust(finalUrl);
+                prev.classList.remove("hidden");
+                renderAll();
+                showToast(fromCloud ? "লোগো Supabase স্টোরেজে আপলোড হয়েছে!" : "নেভবার লোগো আপডেট হয়েছে!");
+            });
+        }
+
+        function handleLogoUrlInput(urlVal) {
+            const cleanUrl = urlVal.trim();
+            const prev = document.getElementById("admin-logo-preview");
+            if (cleanUrl) {
+                siteData.logoImg = cleanUrl;
+                document.getElementById("inp-logo-file").value = "";
+                prev.src = applyCacheBust(cleanUrl);
+                prev.classList.remove("hidden");
+                renderAll();
+            }
+        }
+
+        function removeLogoImage() {
+            siteData.logoImg = "";
+            document.getElementById("inp-logo-file").value = "";
+            document.getElementById("inp-logo-url").value = "";
+            document.getElementById("admin-logo-preview").classList.add("hidden");
+            renderAll();
+            showToast("লোগো ছবি সরানো হয়েছে!");
+        }
+
+        // Upload Main Hero Portrait (File & Direct URL)
+        function handleHeroUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            showToast("হিরো ছবি আপলোড হচ্ছে...");
+            uploadToSupabaseOrFallback(file, "hero", 750, 940, (finalUrl, fromCloud) => {
+                siteData.heroPhoto = finalUrl;
+                document.getElementById("inp-hero-url").value = fromCloud ? finalUrl : "";
+                const busted = applyCacheBust(finalUrl);
+                document.getElementById("admin-hero-preview").src = busted;
+                document.getElementById("hero-main-photo").src = busted;
+                renderAll();
+                showToast(fromCloud ? "হিরো ছবি Supabase স্টোরেজে আপলোড হয়েছে! এখন সেভ করুন।" : "প্রধান হিরো ছবি আপডেট হয়েছে!");
+            });
+        }
+
+        function handleHeroUrlInput(urlVal) {
+            const cleanUrl = urlVal.trim();
+            if (cleanUrl) {
+                siteData.heroPhoto = cleanUrl;
+                document.getElementById("inp-hero-file").value = "";
+                const busted = applyCacheBust(cleanUrl);
+                document.getElementById("admin-hero-preview").src = busted;
+                document.getElementById("hero-main-photo").src = busted;
+                renderAll();
+            }
+        }
+
+        // Render Complete Website
+        function renderAll(forceFreshImages = true) {
+            // Navbar Logo & Title
+            const logoImg = document.getElementById("nav-logo-img");
+            const logoBadge = document.getElementById("nav-logo-badge");
+            if (siteData.logoImg && siteData.logoImg.trim() !== "") {
+                const logoSrc = forceFreshImages ? applyCacheBust(siteData.logoImg) : siteData.logoImg;
+                if (logoImg.getAttribute("data-raw-src") !== siteData.logoImg || forceFreshImages) {
+                    logoImg.setAttribute("data-raw-src", siteData.logoImg);
+                    logoImg.src = logoSrc;
+                }
+                logoImg.classList.remove("hidden");
+                logoBadge.classList.add("hidden");
+            } else {
+                logoImg.removeAttribute("data-raw-src");
+                logoImg.classList.add("hidden");
+                logoBadge.classList.remove("hidden");
+            }
+            document.getElementById("nav-brand-title").textContent = siteData.navTitle;
+            document.getElementById("nav-brand-sub").textContent = siteData.navSub;
+            document.getElementById("nav-quick-web").href = siteData.webUrl;
+
+            // Hero & Profile
+            document.getElementById("hero-name-highlight").textContent = siteData.nameBn;
+            document.getElementById("hero-role-badge").textContent = siteData.role;
+            document.getElementById("hero-bio").textContent = siteData.heroBio;
+
+            // Hero Main Photo Binding
+            const heroImgEl = document.getElementById("hero-main-photo");
+            if (heroImgEl && siteData.heroPhoto) {
+                const targetHeroSrc = forceFreshImages ? applyCacheBust(siteData.heroPhoto) : siteData.heroPhoto;
+                if (heroImgEl.getAttribute("data-raw-src") !== siteData.heroPhoto || forceFreshImages) {
+                    heroImgEl.setAttribute("data-raw-src", siteData.heroPhoto);
+                    heroImgEl.src = targetHeroSrc;
+                }
+            }
+
+            document.getElementById("stat-1-val").textContent = siteData.stat1;
+            document.getElementById("stat-2-val").textContent = siteData.stat2;
+            document.getElementById("stat-3-val").textContent = siteData.stat3;
+            document.getElementById("stat-4-val").textContent = siteData.stat4;
+
+            // Dedicated Action Links
+            document.getElementById("btn-hero-website").href = siteData.webUrl;
+            document.getElementById("btn-hero-help").href = siteData.helpUrl;
+            document.getElementById("btn-hero-fb").href = siteData.fbUrl;
+            document.getElementById("float-fb-icon").href = siteData.fbUrl;
+            document.getElementById("float-ig-icon").href = siteData.igUrl;
+
+            document.getElementById("about-detailed-bio").textContent = siteData.aboutBio;
+            document.getElementById("exec-full-name").textContent = siteData.nameEn;
+            document.getElementById("exec-role").textContent = siteData.role;
+            document.getElementById("exec-location").textContent = siteData.location;
+            document.getElementById("exec-company").textContent = siteData.navSub;
+
+            document.getElementById("exec-fb").href = siteData.fbUrl;
+            document.getElementById("exec-ig").href = siteData.igUrl;
+            document.getElementById("exec-wa").href = siteData.waUrl;
+            document.getElementById("exec-tg").href = siteData.tgUrl;
+
+            document.getElementById("app-download-btn").href = siteData.appUrl;
+            document.getElementById("app-help-btn").href = siteData.helpUrl;
+
+            document.getElementById("footer-btn-web").href = siteData.webUrl;
+            document.getElementById("footer-btn-help").href = siteData.helpUrl;
+            document.getElementById("footer-btn-fb").href = siteData.fbUrl;
+            document.getElementById("footer-btn-wa").href = siteData.waUrl;
+            document.getElementById("footer-owner-title").textContent = siteData.nameBn;
+            document.getElementById("footer-copy-name").textContent = siteData.nameBn;
+            document.getElementById("footer-loc-text").innerHTML = `<i class="fa-solid fa-location-dot text-orange-400 mr-1"></i> ${siteData.location}`;
+            document.getElementById("footer-email-text").innerHTML = `<i class="fa-solid fa-envelope text-orange-400 mr-1"></i> ${siteData.email}`;
+
+            // Render Brands / Websites
+            const brandsEl = document.getElementById("brands-container");
+            brandsEl.className = siteData.brands.length > 1
+                ? "grid grid-cols-1 lg:grid-cols-2 gap-6 reveal-up visible"
+                : "grid grid-cols-1 max-w-3xl mx-auto reveal-up visible";
+
+            brandsEl.innerHTML = siteData.brands.map(b => `
+                <div class="glass-card p-6 sm:p-8 rounded-[2rem] border border-orange-500/30 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 text-[11px] font-bold uppercase">★ FLAGSHIP PLATFORM</span>
+                        <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold">★ ${b.rating || '4.9/5 Rating'}</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white text-2xl font-extrabold shadow-lg shadow-orange-500/20">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white">${b.name}</h3>
+                            <p class="text-xs font-semibold text-orange-400">${b.tag}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${b.desc}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300 pt-1">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-headset text-orange-400"></i> ২৪/৭ Customer Support</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-400"></i> High-Speed API Integration</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-users text-sky-400"></i> Reseller প্যানেল সুবিধা</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-shield-check text-emerald-400"></i> ১০০% নিরাপদ ও অটোমেটেড</div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                        <div class="flex flex-wrap gap-2.5">
+                            <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-orange-500/20">
+                                <span>ওয়েবসাইট ভিজিট করুন</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            ${b.help ? `<a href="${b.help}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-card hover:border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-1.5"><i class="fa-solid fa-headset"></i> হেল্প সেন্টার</a>` : ''}
+                        </div>
+                        <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live &amp; Active
+                        </span>
+                    </div>
+                </div>
+            `).join("");
+
+            // Render Services
+            document.getElementById("services-grid").innerHTML = siteData.services.map(s => `
+                <div class="glass-card p-6 rounded-3xl text-center space-y-3 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-xl mx-auto">
+                        <i class="${s.icon || 'fa-solid fa-star'}"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-white">${s.title}</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">${s.desc}</p>
+                </div>
+            `).join("");
+
+            // Render Timeline
+            document.getElementById("timeline-container").innerHTML = siteData.timeline.map(t => `
+                <div class="relative glass-card p-5 sm:p-6 rounded-2xl">
+                    <span class="w-3.5 h-3.5 rounded-full bg-orange-500 border-4 border-[#070b14] absolute -left-[31px] sm:-left-[39px] top-6"></span>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-orange-500/20 text-orange-400 text-xs font-extrabold">${t.year}</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${t.tag}</span>
+                    </div>
+                    <h4 class="text-base sm:text-lg font-bold text-white">${t.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">${t.desc}</p>
+                </div>
+            `).join("");
+
+            // Render Testimonials
+            document.getElementById("testimonials-grid").innerHTML = siteData.testimonials.map(r => `
+                <div class="glass-card p-6 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-400 text-[10px] font-bold">SMM GROW BD</span>
+                        <div class="text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 italic leading-relaxed">"${r.text}"</p>
+                    <div class="pt-2 border-t border-white/5">
+                        <p class="text-sm font-bold text-white">${r.name}</p>
+                        <p class="text-[11px] text-orange-400">${r.role}</p>
+                    </div>
+                </div>
+            `).join("");
+
+            // Render Team
+            document.getElementById("team-grid").innerHTML = siteData.team.map(m => {
+                const memberPhotoSrc = forceFreshImages ? applyCacheBust(m.photo) : m.photo;
+                return `
+                <div class="glass-card p-6 rounded-3xl text-center space-y-3.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-400 text-[10px] font-bold uppercase">${m.badge || 'TEAM'}</span>
+                    <img src="${memberPhotoSrc}" onerror="this.src='https://placehold.co/300x300/0f172a/f97316?text=Member'" alt="${m.name}" class="w-20 h-20 rounded-full object-cover mx-auto border-2 border-orange-500/50 p-0.5">
+                    <div>
+                        <h4 class="text-base font-bold text-white">${m.name}</h4>
+                        <p class="text-xs font-semibold text-amber-400">${m.role}</p>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">${m.bio || ''}</p>
+                    ${m.fb ? `<a href="${m.fb}" target="_blank" rel="noopener noreferrer" class="inline-flex w-8 h-8 rounded-full bg-white/5 hover:bg-blue-500/20 text-blue-400 items-center justify-center transition"><i class="fa-brands fa-facebook-f text-xs"></i></a>` : ''}
+                </div>
+            `}).join("");
+
+            // Render Blogs
+            document.getElementById("blog-grid").innerHTML = siteData.blogs.map((b, i) => `
+                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-[11px] font-bold text-orange-400 uppercase">${b.cat}</span>
+                        <h4 class="text-lg font-bold text-white">${b.title}</h4>
+                        <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">${b.content}</p>
+                    </div>
+                    <button onclick="openBlogModal(${i})" class="text-xs font-bold text-orange-400 hover:text-amber-300 flex items-center gap-1.5 pt-2">
+                        <span>বিস্তারিত পড়ুন</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            `).join("");
+
+            // Render FAQs
+            document.getElementById("faq-container").innerHTML = siteData.faqs.map((f, i) => `
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(${i})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-orange-400 transition">
+                        <span>${f.q}</span>
+                        <i id="faq-ic-${i}" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-${i}" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed">
+                        ${f.a}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleFaq(i) {
+            document.getElementById(`faq-ans-${i}`).classList.toggle("hidden");
+            document.getElementById(`faq-ic-${i}`).classList.toggle("rotate-180");
+        }
+
+        function openBlogModal(i) {
+            const b = siteData.blogs[i];
+            document.getElementById("blog-modal-cat").textContent = b.cat;
+            document.getElementById("blog-modal-title").textContent = b.title;
+            document.getElementById("blog-modal-content").textContent = b.content;
+            const m = document.getElementById("blog-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closeBlogModal() {
+            const m = document.getElementById("blog-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        // Scroll-Spy Navigation & Scroll-Reveal Observer
+        function initObservers() {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll(".reveal-up").forEach(el => revealObserver.observe(el));
+
+            const sections = ["home", "about", "company", "services", "platform", "blog", "contact"];
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            function updateActiveNav() {
+                let current = "home";
+                const scrollPos = window.scrollY + 150;
+                sections.forEach(id => {
+                    const sec = document.getElementById(id);
+                    if (sec && sec.offsetTop <= scrollPos) {
+                        current = id;
+                    }
+                });
+                if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+                    current = "contact";
+                }
+                navLinks.forEach(link => {
+                    link.classList.toggle("active", link.getAttribute("data-section") === current);
+                });
+            }
+
+            window.addEventListener("scroll", updateActiveNav, { passive: true });
+            updateActiveNav();
+        }
+
+        // Database Load & Save (Supabase First with Clean Skeleton Handling + localStorage Backup)
+        async function loadSiteData() {
+            // 1. Read local cache first (without rendering hardcoded placeholder over hero image before Supabase check)
+            const saved = localStorage.getItem("smmgrowbd_portal_v3");
+            let hasLocalData = false;
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    siteData = { ...siteData, ...parsed };
+                    hasLocalData = true;
+                } catch (e) {}
+            }
+
+            // If local data exists, render immediately so returning users see cached state fast
+            if (hasLocalData) {
+                renderAll(true);
+            }
+
+            // 2. Always fetch authoritative latest state from Supabase
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from("site_config")
+                        .select("data")
+                        .eq("id", 1)
+                        .maybeSingle();
+
+                    if (error) {
+                        console.error("Supabase read error:", error);
+                        updateDbStatusUI(false, `Supabase Read Warning: ${error.message}`);
+                        if (!hasLocalData) renderAll(true);
+                    } else if (data && data.data) {
+                        siteData = { ...siteData, ...data.data };
+                        localStorage.setItem("smmgrowbd_portal_v3", JSON.stringify(siteData));
+                        updateDbStatusUI(true, "Supabase Live Sync Connected (Row #1 Active)");
+                        renderAll(true);
+                    } else {
+                        // Row id=1 does not exist yet in site_config
+                        updateDbStatusUI(false, "Supabase Connected (No saved row yet - Save from Admin to initialize)");
+                        if (!hasLocalData) renderAll(true);
+                    }
+                } catch (err) {
+                    console.error("Supabase fetch exception:", err);
+                    updateDbStatusUI(false, `Network/Supabase Error: ${err.message || "Offline"}`);
+                    if (!hasLocalData) renderAll(true);
+                }
+            } else {
+                updateDbStatusUI(false, "Local Mode (Supabase URL/Key not configured)");
+                if (!hasLocalData) renderAll(true);
+            }
+        }
+
+        async function syncSiteData() {
+            try {
+                localStorage.setItem("smmgrowbd_portal_v3", JSON.stringify(siteData));
+            } catch (e) {
+                console.warn("localStorage quota warning:", e);
+            }
+
+            if (!supabaseClient) {
+                updateDbStatusUI(false, "Saved Locally Only (Supabase client not initialized)");
+                return { ok: false, message: "Supabase কনফিগার করা নেই, শুধু লোকাল ব্রাউজারে সেভ হয়েছে।" };
+            }
+
+            try {
+                const { error } = await supabaseClient
+                    .from("site_config")
+                    .upsert(
+                        { id: 1, data: siteData, updated_at: new Date().toISOString() },
+                        { onConflict: "id" }
+                    );
+
+                if (error) {
+                    console.error("Supabase upsert error:", error);
+                    updateDbStatusUI(false, `Supabase Save Error: ${error.message}`);
+                    return {
+                        ok: false,
+                        message: `Supabase সেভ এরর: ${error.message} (site_config টেবিল বা RLS Policy চেক করুন)`
+                    };
+                }
+
+                updateDbStatusUI(true, "Supabase Live Sync Connected (Saved & Verified)");
+                return { ok: true, message: "সব পরিবর্তন সফলভাবে Supabase ও লাইভ সাইটে সেভ হয়েছে!" };
+            } catch (err) {
+                console.error("Supabase sync exception:", err);
+                updateDbStatusUI(false, `Supabase Exception: ${err.message}`);
+                return { ok: false, message: `নেটওয়ার্ক সমস্যা: ${err.message}` };
+            }
+        }
+
+        // Admin Modal Logic
+        function openAdminLogin() {
+            const m = document.getElementById("admin-login-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+            document.getElementById("admin-pass-input").focus();
+        }
+
+        function closeAdminLogin() {
+            const m = document.getElementById("admin-login-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function verifyAdmin() {
+            const val = document.getElementById("admin-pass-input").value;
+            if (val === siteData.adminPass) {
+                document.getElementById("admin-pass-input").value = "";
+                closeAdminLogin();
+                populateAdmin();
+                document.getElementById("admin-dashboard-modal").classList.remove("hidden");
+            } else {
+                showToast("পাসওয়ার্ড সঠিক নয়!", true);
+            }
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById("admin-dashboard-modal").classList.add("hidden");
+        }
+
+        function switchAdminTab(tabId) {
+            document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.add("hidden"));
+            document.getElementById(tabId).classList.remove("hidden");
+
+            document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+                if (btn.getAttribute("data-tab") === tabId) {
+                    btn.className = "admin-tab-btn px-4 py-2 rounded-xl bg-orange-500 text-white whitespace-nowrap";
+                } else {
+                    btn.className = "admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap";
+                }
+            });
+        }
+
+        function populateAdmin() {
+            updateDbStatusUI(isSupabaseLive, lastDbMessage);
+
+            const lp = document.getElementById("admin-logo-preview");
+            const logoUrlInput = document.getElementById("inp-logo-url");
+            if (siteData.logoImg) {
+                lp.src = applyCacheBust(siteData.logoImg);
+                lp.classList.remove("hidden");
+                logoUrlInput.value = siteData.logoImg.startsWith("http") ? siteData.logoImg : "";
+            } else {
+                lp.classList.add("hidden");
+                logoUrlInput.value = "";
+            }
+
+            document.getElementById("admin-hero-preview").src = applyCacheBust(siteData.heroPhoto);
+            const heroUrlInput = document.getElementById("inp-hero-url");
+            heroUrlInput.value = (siteData.heroPhoto && siteData.heroPhoto.startsWith("http")) ? siteData.heroPhoto : "";
+
+            document.getElementById("inp-navTitle").value = siteData.navTitle;
+            document.getElementById("inp-navSub").value = siteData.navSub;
+            document.getElementById("inp-nameBn").value = siteData.nameBn;
+            document.getElementById("inp-nameEn").value = siteData.nameEn;
+            document.getElementById("inp-role").value = siteData.role;
+            document.getElementById("inp-location").value = siteData.location;
+            document.getElementById("inp-heroBio").value = siteData.heroBio;
+            document.getElementById("inp-aboutBio").value = siteData.aboutBio;
+            document.getElementById("inp-stat1").value = siteData.stat1;
+            document.getElementById("inp-stat2").value = siteData.stat2;
+            document.getElementById("inp-stat3").value = siteData.stat3;
+            document.getElementById("inp-stat4").value = siteData.stat4;
+            document.getElementById("inp-webUrl").value = siteData.webUrl;
+            document.getElementById("inp-helpUrl").value = siteData.helpUrl;
+            document.getElementById("inp-fbUrl").value = siteData.fbUrl;
+            document.getElementById("inp-igUrl").value = siteData.igUrl;
+            document.getElementById("inp-waUrl").value = siteData.waUrl;
+            document.getElementById("inp-tgUrl").value = siteData.tgUrl;
+            document.getElementById("inp-email").value = siteData.email;
+            document.getElementById("inp-appUrl").value = siteData.appUrl;
+            document.getElementById("inp-sbUrl").value = sbUrl;
+            document.getElementById("inp-sbKey").value = sbKey;
+
+            renderAdminLists();
+        }
+
+        function renderAdminLists() {
+            // Brands
+            document.getElementById("admin-brands-list").innerHTML = siteData.brands.map((b, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-white/5">
+                    <div><p class="font-bold text-white">${b.name}</p><p class="text-[11px] text-orange-400">${b.url}</p></div>
+                    <div class="flex gap-2">
+                        <button onclick="editBrand(${i})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-400">এডিট</button>
+                        <button onclick="delBrand(${i})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400">ডিলিট</button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Services
+            document.getElementById("admin-services-list").innerHTML = siteData.services.map((s, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-white/5">
+                    <div><p class="font-bold text-white">${s.title}</p><p class="text-[11px] text-slate-400">${s.desc}</p></div>
+                    <div class="flex gap-2">
+                        <button onclick="editSrv(${i})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-400">এডিট</button>
+                        <button onclick="delSrv(${i})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400">ডিলিট</button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Team
+            document.getElementById("admin-team-list").innerHTML = siteData.team.map((m, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-white/5">
+                    <div class="flex items-center gap-2.5">
+                        <img src="${applyCacheBust(m.photo)}" class="w-8 h-8 rounded-full object-cover">
+                        <div><p class="font-bold text-white">${m.name}</p><p class="text-[11px] text-orange-400">${m.role}</p></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="editTm(${i})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-400">এডিট</button>
+                        <button onclick="delTm(${i})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400">ডিলিট</button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Timeline
+            document.getElementById("admin-timeline-list").innerHTML = siteData.timeline.map((t, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-white/5">
+                    <p class="text-white font-bold">${t.year} - ${t.title}</p>
+                    <button onclick="delTl(${i})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400">ডিলিট</button>
+                </div>
+            `).join("");
+
+            // Reviews
+            document.getElementById("admin-reviews-list").innerHTML = siteData.testimonials.map((r, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-white/5">
+                    <p class="text-white font-bold">${r.name}: <span class="font-normal text-slate-400">${r.text}</span></p>
+                    <button onclick="delRev(${i})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400">ডিলিট</button>
+                </div>
+            `).join("");
+
+            // Blogs
+            document.getElementById("admin-blog-list").innerHTML = siteData.blogs.map((b, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-white/5">
+                    <p class="text-white font-bold">${b.title}</p>
+                    <button onclick="delBlog(${i})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400">ডিলিট</button>
+                </div>
+            `).join("");
+
+            // FAQs
+            document.getElementById("admin-faq-list").innerHTML = siteData.faqs.map((f, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-white/5">
+                    <p class="text-white font-bold">${f.q}</p>
+                    <button onclick="delFaq(${i})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400">ডিলিট</button>
+                </div>
+            `).join("");
+        }
+
+        // CRUD Functions for Admin
+        function saveBrandItem() {
+            const idx = parseInt(document.getElementById("edit-brand-idx").value);
+            const name = document.getElementById("br-name").value.trim();
+            const tag = document.getElementById("br-tag").value.trim() || "Digital Platform";
+            const rating = document.getElementById("br-rating").value.trim() || "4.9/5 Rating";
+            const url = document.getElementById("br-url").value.trim() || "https://smmgrowbd.com";
+            const help = document.getElementById("br-help").value.trim();
+            const desc = document.getElementById("br-desc").value.trim();
+            if (!name) return showToast("প্রতিষ্ঠানের নাম দিন!", true);
+            const obj = { name, tag, rating, url, help, desc };
+            if (idx >= 0) siteData.brands[idx] = obj;
+            else siteData.brands.push(obj);
+            document.getElementById("edit-brand-idx").value = "-1";
+            ["br-name", "br-tag", "br-rating", "br-url", "br-help", "br-desc"].forEach(id => document.getElementById(id).value = "");
+            renderAdminLists(); renderAll(); showToast("প্রতিষ্ঠান সেভ হয়েছে!");
+        }
+        function editBrand(i) {
+            const b = siteData.brands[i];
+            document.getElementById("edit-brand-idx").value = i;
+            document.getElementById("br-name").value = b.name;
+            document.getElementById("br-tag").value = b.tag;
+            document.getElementById("br-rating").value = b.rating;
+            document.getElementById("br-url").value = b.url;
+            document.getElementById("br-help").value = b.help || "";
+            document.getElementById("br-desc").value = b.desc;
+        }
+        function delBrand(i) { siteData.brands.splice(i, 1); renderAdminLists(); renderAll(); }
+
+        function saveServiceItem() {
+            const idx = parseInt(document.getElementById("edit-srv-idx").value);
+            const title = document.getElementById("srv-title").value.trim();
+            const icon = document.getElementById("srv-icon").value.trim() || "fa-solid fa-star";
+            const desc = document.getElementById("srv-desc").value.trim();
+            if (!title) return showToast("সার্ভিসের নাম দিন!", true);
+            if (idx >= 0) siteData.services[idx] = { title, icon, desc };
+            else siteData.services.push({ title, icon, desc });
+            document.getElementById("edit-srv-idx").value = "-1";
+            ["srv-title", "srv-icon", "srv-desc"].forEach(id => document.getElementById(id).value = "");
+            renderAdminLists(); renderAll(); showToast("সার্ভিস সেভ হয়েছে!");
+        }
+        function editSrv(i) {
+            const s = siteData.services[i];
+            document.getElementById("edit-srv-idx").value = i;
+            document.getElementById("srv-title").value = s.title;
+            document.getElementById("srv-icon").value = s.icon;
+            document.getElementById("srv-desc").value = s.desc;
+        }
+        function delSrv(i) { siteData.services.splice(i, 1); renderAdminLists(); renderAll(); }
+
+        function handleTeamPhoto(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            uploadToSupabaseOrFallback(f, "team", 320, 320, (finalUrl, fromCloud) => {
+                tempTeamPhoto = finalUrl;
+                document.getElementById("tm-photo-url").value = fromCloud ? finalUrl : "";
+                showToast(fromCloud ? "টিম মেম্বারের ছবি Supabase-এ আপলোড হয়েছে!" : "টিম মেম্বারের ছবি প্রস্তুত!");
+            });
+        }
+        function saveTeamItem() {
+            const idx = parseInt(document.getElementById("edit-tm-idx").value);
+            const name = document.getElementById("tm-name").value.trim();
+            const role = document.getElementById("tm-role").value.trim();
+            const badge = document.getElementById("tm-badge").value.trim() || "TEAM";
+            const fb = document.getElementById("tm-fb").value.trim();
+            const bio = document.getElementById("tm-bio").value.trim();
+            const photoUrl = document.getElementById("tm-photo-url").value.trim();
+            if (!name) return showToast("নাম দিন!", true);
+            const oldPhoto = idx >= 0 ? siteData.team[idx].photo : "";
+            const photo = photoUrl || tempTeamPhoto || oldPhoto || `https://placehold.co/300x300/0f172a/f97316?text=${encodeURIComponent(name)}`;
+            const obj = { name, role, badge, fb, bio, photo };
+            if (idx >= 0) siteData.team[idx] = obj;
+            else siteData.team.push(obj);
+            document.getElementById("edit-tm-idx").value = "-1";
+            ["tm-name", "tm-role", "tm-badge", "tm-fb", "tm-bio", "tm-photo-url", "tm-photo-file"].forEach(id => document.getElementById(id).value = "");
+            tempTeamPhoto = "";
+            renderAdminLists(); renderAll(); showToast("টিম মেম্বার সেভ হয়েছে!");
+        }
+        function editTm(i) {
+            const m = siteData.team[i];
+            document.getElementById("edit-tm-idx").value = i;
+            document.getElementById("tm-name").value = m.name;
+            document.getElementById("tm-role").value = m.role;
+            document.getElementById("tm-badge").value = m.badge;
+            document.getElementById("tm-fb").value = m.fb || "";
+            document.getElementById("tm-bio").value = m.bio || "";
+            document.getElementById("tm-photo-url").value = (m.photo && m.photo.startsWith("http")) ? m.photo : "";
+        }
+        function delTm(i) { siteData.team.splice(i, 1); renderAdminLists(); renderAll(); }
+
+        function addTimelineItem() {
+            const year = document.getElementById("tl-year").value.trim();
+            const tag = document.getElementById("tl-tag").value.trim() || "MILESTONE";
+            const title = document.getElementById("tl-title").value.trim();
+            const desc = document.getElementById("tl-desc").value.trim();
+            if (!year || !title) return;
+            siteData.timeline.push({ year, tag, title, desc });
+            ["tl-year", "tl-tag", "tl-title", "tl-desc"].forEach(id => document.getElementById(id).value = "");
+            renderAdminLists(); renderAll();
+        }
+        function delTl(i) { siteData.timeline.splice(i, 1); renderAdminLists(); renderAll(); }
+
+        function addReviewItem() {
+            const name = document.getElementById("rev-name").value.trim();
+            const role = document.getElementById("rev-role").value.trim() || "Client";
+            const text = document.getElementById("rev-text").value.trim();
+            if (!name || !text) return;
+            siteData.testimonials.push({ name, role, text });
+            ["rev-name", "rev-role", "rev-text"].forEach(id => document.getElementById(id).value = "");
+            renderAdminLists(); renderAll();
+        }
+        function delRev(i) { siteData.testimonials.splice(i, 1); renderAdminLists(); renderAll(); }
+
+        function addBlogItem() {
+            const cat = document.getElementById("bl-cat").value.trim() || "UPDATE";
+            const title = document.getElementById("bl-title").value.trim();
+            const content = document.getElementById("bl-content").value.trim();
+            if (!title || !content) return;
+            siteData.blogs.push({ cat, title, content });
+            ["bl-cat", "bl-title", "bl-content"].forEach(id => document.getElementById(id).value = "");
+            renderAdminLists(); renderAll();
+        }
+        function delBlog(i) { siteData.blogs.splice(i, 1); renderAdminLists(); renderAll(); }
+
+        function addFaqItem() {
+            const q = document.getElementById("faq-q").value.trim();
+            const a = document.getElementById("faq-a").value.trim();
+            if (!q || !a) return;
+            siteData.faqs.push({ q, a });
+            ["faq-q", "faq-a"].forEach(id => document.getElementById(id).value = "");
+            renderAdminLists(); renderAll();
+        }
+        function delFaq(i) { siteData.faqs.splice(i, 1); renderAdminLists(); renderAll(); }
+
+        async function saveAllChanges() {
+            const saveBtn = document.getElementById("btn-save-all");
+            const origBtnHtml = saveBtn ? saveBtn.innerHTML : "";
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>সেভ হচ্ছে...</span>`;
+            }
+
+            try {
+                const logoUrlVal = document.getElementById("inp-logo-url").value.trim();
+                if (logoUrlVal) {
+                    siteData.logoImg = logoUrlVal;
+                }
+
+                const heroUrlVal = document.getElementById("inp-hero-url").value.trim();
+                if (heroUrlVal) {
+                    siteData.heroPhoto = heroUrlVal;
+                }
+
+                siteData.navTitle = document.getElementById("inp-navTitle").value;
+                siteData.navSub = document.getElementById("inp-navSub").value;
+                siteData.nameBn = document.getElementById("inp-nameBn").value;
+                siteData.nameEn = document.getElementById("inp-nameEn").value;
+                siteData.role = document.getElementById("inp-role").value;
+                siteData.location = document.getElementById("inp-location").value;
+                siteData.heroBio = document.getElementById("inp-heroBio").value;
+                siteData.aboutBio = document.getElementById("inp-aboutBio").value;
+                siteData.stat1 = document.getElementById("inp-stat1").value;
+                siteData.stat2 = document.getElementById("inp-stat2").value;
+                siteData.stat3 = document.getElementById("inp-stat3").value;
+                siteData.stat4 = document.getElementById("inp-stat4").value;
+                siteData.webUrl = document.getElementById("inp-webUrl").value;
+                siteData.helpUrl = document.getElementById("inp-helpUrl").value;
+                siteData.fbUrl = document.getElementById("inp-fbUrl").value;
+                siteData.igUrl = document.getElementById("inp-igUrl").value;
+                siteData.waUrl = document.getElementById("inp-waUrl").value;
+                siteData.tgUrl = document.getElementById("inp-tgUrl").value;
+                siteData.email = document.getElementById("inp-email").value;
+                siteData.appUrl = document.getElementById("inp-appUrl").value;
+
+                sbUrl = document.getElementById("inp-sbUrl").value.trim();
+                sbKey = document.getElementById("inp-sbKey").value.trim();
+                localStorage.setItem("smmgrowbd_sb_url", sbUrl);
+                localStorage.setItem("smmgrowbd_sb_key", sbKey);
+                initSupabaseClient();
+
+                const np = document.getElementById("inp-newPass").value.trim();
+                if (np) {
+                    siteData.adminPass = np;
+                    document.getElementById("inp-newPass").value = "";
+                }
+
+                renderAll(true);
+                const syncResult = await syncSiteData();
+                closeAdminDashboard();
+                showToast(syncResult.message, !syncResult.ok);
+            } finally {
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = origBtnHtml;
+                }
+            }
+        }
+
+        document.getElementById("admin-pass-input").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") verifyAdmin();
+        });
+
+        document.getElementById("year-span").textContent = new Date().getFullYear();
+
+        loadSiteData();
+        initObservers();
+    </script>
+</body>
+</html>
