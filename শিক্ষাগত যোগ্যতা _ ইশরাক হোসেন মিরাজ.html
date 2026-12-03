@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শিক্ষাগত যোগ্যতা | ইশরাক হোসেন মিরাজ - SMM GROW BD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #070b14;
+            --accent-orange: #f97316;
+            --accent-amber: #fb923c;
+        }
+        body {
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(249, 115, 22, 0.4);
+            box-shadow: 0 14px 38px -10px rgba(249, 115, 22, 0.16);
+        }
+        .glass-nav {
+            background: rgba(7, 11, 20, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        /* Ambient Glow Blobs */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* Bottom Image Masking Effect for School/College Photos */
+        .edu-photo-mask {
+            background: linear-gradient(
+                to top,
+                #070b14 0%,
+                rgba(7, 11, 20, 0.94) 24%,
+                rgba(7, 11, 20, 0.55) 55%,
+                rgba(7, 11, 20, 0.08) 82%,
+                transparent 100%
+            );
+        }
+        /* Scroll Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Active Nav Link */
+        .nav-link {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .nav-link.active {
+            color: #f97316;
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2.5px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #f97316, #fbbf24);
+        }
+        .gradient-orange {
+            background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.95rem;
+            border-radius: 9999px;
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.28);
+            color: #fb923c;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #070b14; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 9999px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow w-96 h-96 bg-orange-500/10 -top-20 -left-20"></div>
+    <div class="ambient-glow w-[28rem] h-[28rem] bg-indigo-600/10 top-1/3 -right-24"></div>
+    <div class="ambient-glow w-96 h-96 bg-amber-500/10 bottom-10 left-1/4"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-[110] hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="glass-card bg-[#0d1424]/95 border-l-4 border-orange-500 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <p id="toast-msg" class="text-sm font-medium text-slate-100">সফলভাবে সম্পন্ন হয়েছে!</p>
+        </div>
+    </div>
+
+    <!-- STICKY GLASS TOP NAVBAR -->
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Left: Brand Logo & Title -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/25 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-graduation-cap text-white text-sm"></i>
+                </div>
+                <div class="leading-tight">
+                    <span id="nav-brand-title" class="block text-base sm:text-lg font-extrabold tracking-tight text-white">ইশরাক হোসেন মিরাজ</span>
+                    <span id="nav-brand-sub" class="block text-[10px] font-bold tracking-widest text-orange-400 uppercase">SMM GROW BD</span>
+                </div>
+            </a>
+
+            <!-- Center/Right: Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-slate-300">
+                <a href="index.html" class="nav-link hover:text-orange-400">হোম</a>
+                <a href="#education-hero" class="nav-link active hover:text-orange-400">শিক্ষাগত যোগ্যতা</a>
+                <a href="#institutions" class="nav-link hover:text-orange-400">স্কুল ও কলেজ</a>
+                <a href="#contact" class="nav-link hover:text-orange-400">যোগাযোগ</a>
+            </nav>
+
+            <!-- Right: Back to Main Portfolio, Admin Lock & Mobile Menu -->
+            <div class="flex items-center gap-2.5">
+                <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/30 text-orange-300 text-xs font-bold transition">
+                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    <span>মূল পোর্টফোলিও</span>
+                </a>
+                <button onclick="openAdminLogin()" title="Admin Control" aria-label="Admin Control" class="w-9 h-9 rounded-xl glass-card hover:border-orange-500/60 text-slate-400 hover:text-orange-400 flex items-center justify-center">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                </button>
+                <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden w-9 h-9 rounded-xl glass-card text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 px-4 py-3 space-y-1 bg-[#070b14]/95">
+            <a href="index.html" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">হোম (মূল পোর্টফোলিও)</a>
+            <a href="#education-hero" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl bg-orange-500/10 text-sm font-bold text-orange-400">শিক্ষাগত যোগ্যতা</a>
+            <a href="#institutions" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">স্কুল ও কলেজ</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm text-slate-200">যোগাযোগ</a>
+        </div>
+    </header>
+
+    <!-- 1. EDUCATION HERO BANNER -->
+    <section id="education-hero" class="relative z-10 pt-10 pb-12 md:pt-16 md:pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-5 reveal-up visible">
+                <span class="section-pill">
+                    <i class="fa-solid fa-book-open-reader"></i> ACADEMIC JOURNEY &amp; EDUCATION
+                </span>
+                <h1 id="edu-page-title" class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                    আমার <span class="gradient-orange">শিক্ষাজীবন</span> ও প্রতিষ্ঠানসমূহ
+                </h1>
+                <p id="edu-page-subtitle" class="text-slate-300/90 text-sm sm:text-base leading-relaxed">
+                    প্রাথমিক বিদ্যালয় থেকে শুরু করে উচ্চমাধ্যমিক ও উচ্চশিক্ষা পর্যন্ত আমার পড়াশোনার প্রতিটি ধাপ, প্রিয় শিক্ষা প্রতিষ্ঠান এবং শ্রেণিভিত্তিক পথচলার সংক্ষিপ্ত বিবরণ।
+                </p>
+            </div>
+
+            <!-- 4 Quick Academic Summary Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-4xl mx-auto mt-10 reveal-up visible">
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <div id="edu-stat-1-val" class="text-xl sm:text-2xl font-extrabold text-orange-400">৩টি</div>
+                    <div id="edu-stat-1-lbl" class="text-xs text-slate-400 mt-0.5">শিক্ষা প্রতিষ্ঠান</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <div id="edu-stat-2-val" class="text-xl sm:text-2xl font-extrabold text-amber-400">১ম - দ্বাদশ</div>
+                    <div id="edu-stat-2-lbl" class="text-xs text-slate-400 mt-0.5">অধ্যয়নরত শ্রেণি</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <div id="edu-stat-3-val" class="text-xl sm:text-2xl font-extrabold text-emerald-400">ফেনী</div>
+                    <div id="edu-stat-3-lbl" class="text-xs text-slate-400 mt-0.5">জেলা ও শহর</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <div id="edu-stat-4-val" class="text-xl sm:text-2xl font-extrabold text-sky-400">নিরবচ্ছিন্ন</div>
+                    <div id="edu-stat-4-lbl" class="text-xs text-slate-400 mt-0.5">শিক্ষা ও প্রযুক্তি</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INSTITUTIONS SHOWCASE WITH BOTTOM IMAGE MASKING -->
+    <section id="institutions" class="relative z-10 py-10 md:py-16 border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 reveal-up visible">
+                <div>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-school text-orange-400"></i>
+                        <span>যেসব প্রতিষ্ঠানে পড়াশোনা করেছি</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">প্রতিটি প্রতিষ্ঠানের ছবি, শ্রেণি সীমা এবং সময়কাল নিচে দেওয়া হলো</p>
+                </div>
+                <button onclick="openAdminLogin()" class="px-4 py-2 rounded-xl glass-card hover:border-orange-500/50 text-xs font-semibold text-orange-300 flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>তথ্য আপডেট করুন</span>
+                </button>
+            </div>
+
+            <!-- Dynamic Grid of Institutions -->
+            <div id="institutions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FOOTER -->
+    <footer id="contact" class="relative z-10 border-t border-white/10 pt-14 pb-10 bg-[#050810] mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-orange-500/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-center sm:text-left space-y-1.5">
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-white">মূল পোর্টফোলিও ও SMM GROW BD</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">ইশরাক হোসেন মিরাজ-এর ব্যক্তিগত প্রোফাইল, সার্ভিস এবং যোগাযোগের তথ্য দেখতে মূল পেজে ফিরে যান।</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                    <a href="index.html" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-orange-500/20 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-house"></i>
+                        <span>মূল পোর্টফোলিও পেজ</span>
+                    </a>
+                    <a id="footer-web-btn" href="https://smmgrowbd.com" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl glass-card hover:border-orange-500/50 text-slate-200 font-bold text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-orange-400"></i>
+                        <span>SMM GROW BD</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-500 pt-4 border-t border-white/5">
+                &copy; <span id="year-span">2026</span> <span class="text-slate-300 font-semibold">ইশরাক হোসেন মিরাজ</span> • SMM GROW BD. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card bg-[#0b1120] rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-white/15 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-orange-400"></i> এডমিন লগইন
+                </h3>
+                <button onclick="closeAdminLogin()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">শিক্ষাগত যোগ্যতা পেজ এডিট করতে সিকিউরিটি পাসওয়ার্ড দিন।</p>
+            <div class="space-y-3">
+                <input type="password" id="admin-pass-input" placeholder="পাসওয়ার্ড লিখুন..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-orange-500">
+                <button onclick="verifyAdmin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm transition shadow-lg shadow-orange-500/25">
+                    প্রবেশ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDUCATION ADMIN DASHBOARD MODAL -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md overflow-y-auto p-2 sm:p-5">
+        <div class="max-w-5xl mx-auto glass-card bg-[#090e1a] rounded-3xl border border-white/15 shadow-2xl overflow-hidden my-3">
+            <!-- Top Header -->
+            <div class="p-4 sm:p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 bg-slate-900/90">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-orange-400"></i> শিক্ষাগত যোগ্যতা এডমিন প্যানেল
+                    </h2>
+                    <p id="db-status-indicator" class="text-xs text-emerald-400 mt-0.5 font-medium">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Supabase &amp; Live Preview Connected
+                    </p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button id="btn-save-all" onclick="saveAllChanges()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>সব পরিবর্তন সেভ করুন</span>
+                    </button>
+                    <button onclick="closeAdminDashboard()" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="flex overflow-x-auto gap-2 px-4 sm:px-6 py-3 bg-slate-950/70 border-b border-white/10 text-xs font-bold">
+                <button onclick="switchAdminTab('tab-edu-items')" data-tab="tab-edu-items" class="admin-tab-btn px-4 py-2 rounded-xl bg-orange-500 text-white whitespace-nowrap">১. স্কুল ও কলেজ যোগ / এডিট</button>
+                <button onclick="switchAdminTab('tab-edu-header')" data-tab="tab-edu-header" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap">২. পেজ টাইটেল ও পরিসংখ্যান</button>
+                <button onclick="switchAdminTab('tab-edu-db')" data-tab="tab-edu-db" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap">৩. Supabase ও পাসওয়ার্ড</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="p-4 sm:p-6 max-h-[75vh] overflow-y-auto space-y-6 text-xs">
+
+                <!-- TAB 1: ADD / EDIT SCHOOL & COLLEGE -->
+                <div id="tab-edu-items" class="admin-tab-panel space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Form -->
+                        <div class="lg:col-span-7 p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-3.5">
+                            <h3 id="edu-form-heading" class="text-sm font-bold text-orange-400">নতুন স্কুল বা কলেজ যোগ করুন</h3>
+                            <input type="hidden" id="edit-edu-idx" value="-1">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-slate-400 mb-1">স্কুল / কলেজের নাম *</label>
+                                    <input type="text" id="inp-edu-name" oninput="updateMaskPreview()" placeholder="যেমন: ফেনী সরকারি পাইলট উচ্চ বিদ্যালয়" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white focus:border-orange-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কোন শ্রেণি থেকে কোন শ্রেণি *</label>
+                                    <input type="text" id="inp-edu-classes" oninput="updateMaskPreview()" placeholder="যেমন: ৬ষ্ঠ শ্রেণি থেকে ১০ম শ্রেণি" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white focus:border-orange-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">সাল / সময়কাল</label>
+                                    <input type="text" id="inp-edu-years" oninput="updateMaskPreview()" placeholder="যেমন: ২০১৮ - ২০২৩" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white focus:border-orange-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">বিভাগ / ধরন</label>
+                                    <input type="text" id="inp-edu-group" placeholder="যেমন: বিজ্ঞান বিভাগ / মাধ্যমিক" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white focus:border-orange-500 focus:outline-none">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-slate-400 mb-1">অবস্থান (ঠিকানা)</label>
+                                    <input type="text" id="inp-edu-loc" placeholder="যেমন: ফেনী সদর, ফেনী" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white focus:border-orange-500 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Image Upload or URL -->
+                            <div class="p-3.5 rounded-xl bg-slate-950/90 border border-orange-500/25 space-y-2.5">
+                                <label class="block text-orange-300 font-semibold">প্রতিষ্ঠানের ছবি (ফাইল আপলোড অথবা সরাসরি লিংক)</label>
+                                <input type="file" id="inp-edu-file" accept="image/*" onchange="handleEduPhotoUpload(event)" class="w-full p-2 rounded-xl bg-slate-900 border border-white/10 text-slate-300">
+                                <input type="url" id="inp-edu-url" oninput="handleEduUrlInput(this.value)" placeholder="অথবা ছবির সরাসরি লিংক পেস্ট করুন (https://...)" class="w-full p-2.5 rounded-xl bg-slate-900 border border-orange-500/30 text-white focus:border-orange-500 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-slate-400 mb-1">সংক্ষিপ্ত বিবরণ / স্মৃতি</label>
+                                <textarea id="inp-edu-desc" rows="2" placeholder="এই প্রতিষ্ঠানে পড়াশোনার অভিজ্ঞতা বা বিশেষ অর্জন লিখুন..." class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white focus:border-orange-500 focus:outline-none"></textarea>
+                            </div>
+
+                            <div class="flex gap-2.5 pt-1">
+                                <button type="button" onclick="saveEduItem()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold shadow-lg shadow-orange-500/20 transition">
+                                    তালিকায় যোগ / আপডেট করুন
+                                </button>
+                                <button type="button" onclick="resetEduForm()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold">
+                                    রিসেট
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Bottom Masking Preview -->
+                        <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-eye"></i> লাইভ মাস্কিং প্রিভিউ
+                            </span>
+                            <p class="text-[11px] text-slate-400">ছবির নিচের দিক থেকে স্কুলের নাম ও শ্রেণি ঠিক এভাবে দেখাবে:</p>
+
+                            <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-[#070b14] aspect-[16/11] shadow-xl">
+                                <img id="preview-edu-img" src="https://placehold.co/800x500/0f172a/f97316?text=School+Campus" alt="Preview" class="w-full h-full object-cover">
+                                <!-- Bottom Masking Overlay -->
+                                <div class="absolute inset-0 edu-photo-mask"></div>
+                                <!-- Masked Text Content -->
+                                <div class="absolute inset-x-0 bottom-0 p-4 space-y-1.5">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span id="preview-edu-classes" class="px-2.5 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-bold shadow">৬ষ্ঠ শ্রেণি - ১০ম শ্রেণি</span>
+                                        <span id="preview-edu-years" class="px-2 py-0.5 rounded-full bg-white/15 backdrop-blur-md text-slate-200 text-[10px] font-semibold">২০১৮ - ২০২৩</span>
+                                    </div>
+                                    <h4 id="preview-edu-name" class="text-base font-extrabold text-white leading-snug drop-shadow">প্রতিষ্ঠানের নাম এখানে দেখাবে</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saved Institutions List -->
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-3">
+                        <h3 class="text-sm font-bold text-white">সংরক্ষিত শিক্ষা প্রতিষ্ঠানসমূহ (<span id="edu-count-badge">0</span>)</h3>
+                        <div id="admin-edu-list" class="space-y-2.5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PAGE HEADER & STATS -->
+                <div id="tab-edu-header" class="admin-tab-panel hidden space-y-5">
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">পেজের শিরোনাম ও সংক্ষিপ্ত পরিসংখ্যান</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-slate-400 mb-1">পেজের সাব-টাইটেল / বিবরণ</label>
+                                <textarea id="inp-page-sub" rows="2" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white"></textarea>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কার্ড ১ মান</label>
+                                    <input type="text" id="inp-estat1-val" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কার্ড ১ লেবেল</label>
+                                    <input type="text" id="inp-estat1-lbl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কার্ড ২ মান</label>
+                                    <input type="text" id="inp-estat2-val" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কার্ড ২ লেবেল</label>
+                                    <input type="text" id="inp-estat2-lbl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কার্ড ৩ মান</label>
+                                    <input type="text" id="inp-estat3-val" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কার্ড ৩ লেবেল</label>
+                                    <input type="text" id="inp-estat3-lbl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কার্ড ৪ মান</label>
+                                    <input type="text" id="inp-estat4-val" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">কার্ড ৪ লেবেল</label>
+                                    <input type="text" id="inp-estat4-lbl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SUPABASE & SECURITY -->
+                <div id="tab-edu-db" class="admin-tab-panel hidden space-y-5">
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-orange-400">Supabase ক্লাউড সিঙ্ক ও পাসওয়ার্ড</h3>
+                        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-orange-500/20 text-[11px] text-slate-300 space-y-1">
+                            <p class="font-bold text-orange-400">ডাটাবেজ স্ট্যাটাস (Row #2 - Education):</p>
+                            <p id="db-detailed-msg">ডাটাবেজ সংযোগ পরীক্ষা করা হচ্ছে...</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-slate-400 mb-1">Supabase Project URL</label>
+                                <input type="text" id="inp-sbUrl" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">Supabase API Key</label>
+                                <input type="text" id="inp-sbKey" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">নতুন এডমিন পাসওয়ার্ড (পরিবর্তন করতে চাইলে লিখুন)</label>
+                            <input type="password" id="inp-newPass" placeholder="নতুন পাসওয়ার্ড..." class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/10 text-white">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Supabase Configuration (Same Project as index.html, dedicated Row id=2 for Education Page)
+        let sbUrl = localStorage.getItem("smmgrowbd_sb_url") || "https://zlclqdsytgktutmuzdan.supabase.co";
+        let sbKey = localStorage.getItem("smmgrowbd_sb_key") || "sb_publishable_IAW_QbXEpTuxLUIoNXpZLQ_U9EGLMJC";
+        const SUPABASE_BUCKET = "Eshrak Hossan Miraz";
+        const EDU_ROW_ID = 2;
+        let supabaseClient = null;
+        let isSupabaseLive = false;
+        let lastDbMessage = "Connecting to Supabase...";
+        let tempUploadedPhoto = "";
+
+        function updateDbStatusUI(isLive, msg) {
+            isSupabaseLive = isLive;
+            lastDbMessage = msg;
+            const indicator = document.getElementById("db-status-indicator");
+            const detailed = document.getElementById("db-detailed-msg");
+            if (indicator) {
+                indicator.className = isLive
+                    ? "text-xs text-emerald-400 mt-0.5 font-medium"
+                    : "text-xs text-amber-400 mt-0.5 font-medium";
+                indicator.innerHTML = isLive
+                    ? `<i class="fa-solid fa-circle-check mr-1"></i> ${msg}`
+                    : `<i class="fa-solid fa-triangle-exclamation mr-1"></i> ${msg}`;
+            }
+            if (detailed) detailed.textContent = msg;
+        }
+
+        function initSupabaseClient() {
+            try {
+                if (window.supabase && sbUrl && sbKey) {
+                    supabaseClient = window.supabase.createClient(sbUrl.trim(), sbKey.trim());
+                } else {
+                    supabaseClient = null;
+                }
+            } catch (e) {
+                supabaseClient = null;
+            }
+        }
+        initSupabaseClient();
+
+        // Default Education State
+        let eduData = {
+            adminPass: "admin123",
+            pageSubtitle: "প্রাথমিক বিদ্যালয় থেকে শুরু করে উচ্চমাধ্যমিক ও উচ্চশিক্ষা পর্যন্ত আমার পড়াশোনার প্রতিটি ধাপ, প্রিয় শিক্ষা প্রতিষ্ঠান এবং শ্রেণিভিত্তিক পথচলার সংক্ষিপ্ত বিবরণ।",
+            stat1Val: "৩টি",
+            stat1Lbl: "শিক্ষা প্রতিষ্ঠান",
+            stat2Val: "১ম - দ্বাদশ",
+            stat2Lbl: "অধ্যয়নরত শ্রেণি",
+            stat3Val: "ফেনী",
+            stat3Lbl: "জেলা ও শহর",
+            stat4Val: "নিরবচ্ছিন্ন",
+            stat4Lbl: "শিক্ষা ও প্রযুক্তি",
+            institutions: [
+                {
+                    name: "ফেনী সরকারি পাইলট উচ্চ বিদ্যালয়",
+                    classes: "৬ষ্ঠ শ্রেণি থেকে ১০ম শ্রেণি",
+                    years: "২০১৮ - ২০২৩",
+                    group: "বিজ্ঞান বিভাগ (মাধ্যমিক)",
+                    location: "ফেনী সদর, ফেনী",
+                    photo: "https://placehold.co/800x500/0f172a/f97316?text=High+School+Campus",
+                    desc: "মাধ্যমিক পর্যায়ে বিজ্ঞান বিভাগে পড়াশোনার পাশাপাশি তথ্যপ্রযুক্তি ও ডিজিটাল প্ল্যাটফর্মের প্রতি গভীর আগ্রহ তৈরি হয়।"
+                },
+                {
+                    name: "ফেনী সরকারি কলেজ",
+                    classes: "একাদশ শ্রেণি থেকে দ্বাদশ শ্রেণি",
+                    years: "২০২৩ - ২০২৫",
+                    group: "উচ্চমাধ্যমিক (HSC)",
+                    location: "কলেজ রোড, ফেনী",
+                    photo: "https://placehold.co/800x500/0f172a/fb923c?text=College+Campus",
+                    desc: "কলেজ জীবনে পড়াশোনার পাশাপাশি উদ্যোক্তা হিসেবে SMM GROW BD প্রতিষ্ঠা ও ডিজিটাল মার্কেটিং কার্যক্রম পরিচালনা।"
+                }
+            ]
+        };
+
+        // Toast Helper
+        function showToast(msg, isError = false) {
+            const box = document.getElementById("toast-box");
+            const txt = document.getElementById("toast-msg");
+            const icon = document.getElementById("toast-icon");
+            txt.textContent = msg;
+            icon.className = isError
+                ? "fa-solid fa-circle-exclamation text-red-400 text-lg"
+                : "fa-solid fa-circle-check text-emerald-400 text-lg";
+            box.classList.remove("hidden");
+            setTimeout(() => box.classList.remove("translate-y-4", "opacity-0"), 10);
+            setTimeout(() => {
+                box.classList.add("translate-y-4", "opacity-0");
+                setTimeout(() => box.classList.add("hidden"), 300);
+            }, 3400);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        }
+
+        // Cache-Busting Helper
+        function applyCacheBust(url) {
+            if (!url || typeof url !== "string") return "";
+            const clean = url.trim();
+            if (!clean || clean.startsWith("data:") || clean.startsWith("blob:")) return clean;
+            const baseUrl = clean.replace(/([?&])_cb=\d+(&|$)/, (match, p1, p2) => (p1 === "?" && p2 === "&") ? "?" : (p2 === "&" ? "&" : ""));
+            const sep = baseUrl.includes("?") ? "&" : "?";
+            return `${baseUrl}${sep}_cb=${Date.now()}`;
+        }
+
+        // Image Compression Fallback
+        function compressImage(file, maxW, maxH, cb) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    const scale = Math.min(maxW / img.width, maxH / img.height, 1);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    cb(canvas.toDataURL("image/jpeg", 0.85));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Upload to Supabase Storage or Compress Locally
+        async function uploadToSupabaseOrFallback(file, cb) {
+            if (supabaseClient) {
+                try {
+                    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+                    const filePath = `edu_${Date.now()}.${ext}`;
+                    const { data, error } = await supabaseClient.storage
+                        .from(SUPABASE_BUCKET)
+                        .upload(filePath, file, { cacheControl: "3600", upsert: true });
+                    if (!error && data) {
+                        const { data: pubData } = supabaseClient.storage
+                            .from(SUPABASE_BUCKET)
+                            .getPublicUrl(filePath);
+                        if (pubData && pubData.publicUrl) {
+                            cb(pubData.publicUrl, true);
+                            return;
+                        }
+                    }
+                } catch (err) {}
+            }
+            compressImage(file, 900, 600, (b64) => cb(b64, false));
+        }
+
+        // Render Education Page
+        function renderEducation(forceFresh = true) {
+            document.getElementById("edu-page-subtitle").textContent = eduData.pageSubtitle;
+            document.getElementById("edu-stat-1-val").textContent = eduData.stat1Val;
+            document.getElementById("edu-stat-1-lbl").textContent = eduData.stat1Lbl;
+            document.getElementById("edu-stat-2-val").textContent = eduData.stat2Val;
+            document.getElementById("edu-stat-2-lbl").textContent = eduData.stat2Lbl;
+            document.getElementById("edu-stat-3-val").textContent = eduData.stat3Val;
+            document.getElementById("edu-stat-3-lbl").textContent = eduData.stat3Lbl;
+            document.getElementById("edu-stat-4-val").textContent = eduData.stat4Val;
+            document.getElementById("edu-stat-4-lbl").textContent = eduData.stat4Lbl;
+
+            const grid = document.getElementById("institutions-grid");
+            if (!eduData.institutions || eduData.institutions.length === 0) {
+                grid.innerHTML = `
+                    <div class="md:col-span-2 glass-card p-10 rounded-3xl text-center space-y-3">
+                        <i class="fa-solid fa-school-circle-exclamation text-3xl text-orange-400"></i>
+                        <p class="text-slate-300 font-semibold">এখনো কোনো শিক্ষা প্রতিষ্ঠান যুক্ত করা হয়নি।</p>
+                        <button onclick="openAdminLogin()" class="px-5 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold">এডমিন প্যানেল থেকে যুক্ত করুন</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = eduData.institutions.map((item, idx) => {
+                const imgSrc = forceFresh ? applyCacheBust(item.photo) : item.photo;
+                return `
+                <article class="glass-card rounded-[2rem] overflow-hidden border border-white/10 group flex flex-col justify-between reveal-up visible">
+                    <!-- Top Photo Container with Smooth Bottom Gradient Masking -->
+                    <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                        <img
+                            src="${imgSrc}"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/0f172a/f97316?text=${encodeURIComponent(item.name)}';"
+                            alt="${item.name}"
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                        >
+                        <!-- Smooth Dark Masking Overlay at Bottom -->
+                        <div class="absolute inset-0 edu-photo-mask"></div>
+
+                        <!-- Top-Right Step Number Badge -->
+                        <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#070b14]/75 backdrop-blur-md border border-white/15 text-[11px] font-bold text-orange-300">
+                            ধাপ #${idx + 1}
+                        </div>
+
+                        <!-- Masked Bottom Text (School Name + Class Range + Years) -->
+                        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-extrabold shadow-lg shadow-orange-500/25">
+                                    <i class="fa-solid fa-layer-group mr-1"></i> ${item.classes}
+                                </span>
+                                ${item.years ? `<span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-slate-200 text-xs font-semibold"><i class="fa-regular fa-calendar mr-1 text-amber-400"></i> ${item.years}</span>` : ""}
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-snug drop-shadow-md">
+                                ${item.name}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- Card Details Below the Masked Photo -->
+                    <div class="p-5 sm:p-6 pt-3 space-y-3.5 bg-[#070b14]/60 flex-1 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+                            ${item.desc || "এই প্রতিষ্ঠানে অধ্যয়নকালীন সময়ে একাডেমিক শিক্ষার পাশাপাশি সৃজনশীল ও প্রযুক্তিগত দক্ষতা অর্জন করেছি।"}
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10 text-xs text-slate-400">
+                            <span class="flex items-center gap-1.5 text-slate-300 font-medium">
+                                <i class="fa-solid fa-location-dot text-orange-400"></i>
+                                ${item.location || "বাংলাদেশ"}
+                            </span>
+                            ${item.group ? `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-amber-300 font-semibold">${item.group}</span>` : ""}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join("");
+        }
+
+        // Load Data from Supabase (id=2) & Share Admin Password from id=1 if needed
+        async function loadEduData() {
+            const saved = localStorage.getItem("smmgrowbd_education_v1");
+            if (saved) {
+                try {
+                    eduData = { ...eduData, ...JSON.parse(saved) };
+                } catch (e) {}
+            }
+            renderEducation(true);
+
+            if (supabaseClient) {
+                try {
+                    // Check main config id=1 so admin password stays synchronized if changed on index.html
+                    const mainRes = await supabaseClient
+                        .from("site_config")
+                        .select("data")
+                        .eq("id", 1)
+                        .maybeSingle();
+                    if (mainRes.data && mainRes.data.data && mainRes.data.data.adminPass) {
+                        eduData.adminPass = mainRes.data.data.adminPass;
+                    }
+
+                    // Load education config from id=2
+                    const { data, error } = await supabaseClient
+                        .from("site_config")
+                        .select("data")
+                        .eq("id", EDU_ROW_ID)
+                        .maybeSingle();
+
+                    if (error) {
+                        updateDbStatusUI(false, `Supabase Read Warning: ${error.message}`);
+                    } else if (data && data.data) {
+                        eduData = { ...eduData, ...data.data };
+                        if (mainRes.data && mainRes.data.data && mainRes.data.data.adminPass) {
+                            eduData.adminPass = mainRes.data.data.adminPass;
+                        }
+                        localStorage.setItem("smmgrowbd_education_v1", JSON.stringify(eduData));
+                        updateDbStatusUI(true, "Supabase Live Sync Connected (Education Row #2)");
+                        renderEducation(true);
+                    } else {
+                        updateDbStatusUI(false, "Supabase Connected (Save once from Admin to sync Row #2)");
+                    }
+                } catch (err) {
+                    updateDbStatusUI(false, `Supabase Offline: ${err.message}`);
+                }
+            }
+        }
+
+        async function syncEduData() {
+            try {
+                localStorage.setItem("smmgrowbd_education_v1", JSON.stringify(eduData));
+            } catch (e) {}
+
+            if (!supabaseClient) {
+                return { ok: false, message: "Supabase সংযুক্ত নয়, শুধু লোকাল ব্রাউজারে সেভ হয়েছে।" };
+            }
+
+            try {
+                const { error } = await supabaseClient
+                    .from("site_config")
+                    .upsert(
+                        { id: EDU_ROW_ID, data: eduData, updated_at: new Date().toISOString() },
+                        { onConflict: "id" }
+                    );
+                if (error) {
+                    updateDbStatusUI(false, `Supabase Save Error: ${error.message}`);
+                    return { ok: false, message: `Supabase সেভ এরর: ${error.message}` };
+                }
+                updateDbStatusUI(true, "Supabase Live Sync Connected (Saved & Verified)");
+                return { ok: true, message: "শিক্ষাগত যোগ্যতার সব তথ্য Supabase-এ সেভ হয়েছে!" };
+            } catch (err) {
+                return { ok: false, message: `নেটওয়ার্ক সমস্যা: ${err.message}` };
+            }
+        }
+
+        // Admin Modal Controls
+        function openAdminLogin() {
+            const m = document.getElementById("admin-login-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+            document.getElementById("admin-pass-input").focus();
+        }
+
+        function closeAdminLogin() {
+            const m = document.getElementById("admin-login-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function verifyAdmin() {
+            const val = document.getElementById("admin-pass-input").value;
+            if (val === eduData.adminPass) {
+                document.getElementById("admin-pass-input").value = "";
+                closeAdminLogin();
+                populateAdmin();
+                document.getElementById("admin-dashboard-modal").classList.remove("hidden");
+            } else {
+                showToast("পাসওয়ার্ড সঠিক নয়!", true);
+            }
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById("admin-dashboard-modal").classList.add("hidden");
+        }
+
+        function switchAdminTab(tabId) {
+            document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.add("hidden"));
+            document.getElementById(tabId).classList.remove("hidden");
+            document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+                btn.className = btn.getAttribute("data-tab") === tabId
+                    ? "admin-tab-btn px-4 py-2 rounded-xl bg-orange-500 text-white whitespace-nowrap"
+                    : "admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:text-white whitespace-nowrap";
+            });
+        }
+
+        // Live Mask Preview Updater inside Admin Panel
+        function updateMaskPreview() {
+            const name = document.getElementById("inp-edu-name").value.trim() || "প্রতিষ্ঠানের নাম এখানে দেখাবে";
+            const classes = document.getElementById("inp-edu-classes").value.trim() || "৬ষ্ঠ শ্রেণি - ১০ম শ্রেণি";
+            const years = document.getElementById("inp-edu-years").value.trim() || "২০১৮ - ২০২৩";
+            document.getElementById("preview-edu-name").textContent = name;
+            document.getElementById("preview-edu-classes").textContent = classes;
+            document.getElementById("preview-edu-years").textContent = years;
+        }
+
+        function handleEduPhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            showToast("প্রতিষ্ঠানের ছবি আপলোড হচ্ছে...");
+            uploadToSupabaseOrFallback(file, (finalUrl, fromCloud) => {
+                tempUploadedPhoto = finalUrl;
+                document.getElementById("inp-edu-url").value = fromCloud ? finalUrl : "";
+                document.getElementById("preview-edu-img").src = applyCacheBust(finalUrl);
+                showToast(fromCloud ? "ছবি Supabase স্টোরেজে আপলোড হয়েছে!" : "ছবি প্রিভিউতে যুক্ত হয়েছে!");
+            });
+        }
+
+        function handleEduUrlInput(val) {
+            const clean = val.trim();
+            if (clean) {
+                tempUploadedPhoto = "";
+                document.getElementById("inp-edu-file").value = "";
+                document.getElementById("preview-edu-img").src = applyCacheBust(clean);
+            }
+        }
+
+        function saveEduItem() {
+            const idx = parseInt(document.getElementById("edit-edu-idx").value);
+            const name = document.getElementById("inp-edu-name").value.trim();
+            const classes = document.getElementById("inp-edu-classes").value.trim();
+            const years = document.getElementById("inp-edu-years").value.trim();
+            const group = document.getElementById("inp-edu-group").value.trim();
+            const location = document.getElementById("inp-edu-loc").value.trim();
+            const desc = document.getElementById("inp-edu-desc").value.trim();
+            const urlVal = document.getElementById("inp-edu-url").value.trim();
+
+            if (!name || !classes) {
+                return showToast("প্রতিষ্ঠানের নাম এবং শ্রেণি লিখুন!", true);
+            }
+
+            const oldPhoto = idx >= 0 ? eduData.institutions[idx].photo : "";
+            const photo = urlVal || tempUploadedPhoto || oldPhoto || `https://placehold.co/800x500/0f172a/f97316?text=${encodeURIComponent(name)}`;
+
+            const obj = { name, classes, years, group, location, desc, photo };
+            if (idx >= 0) {
+                eduData.institutions[idx] = obj;
+                showToast("প্রতিষ্ঠানের তথ্য আপডেট হয়েছে! এবার ওপরে সেভ বাটনে ক্লিক করুন।");
+            } else {
+                eduData.institutions.push(obj);
+                showToast("নতুন প্রতিষ্ঠান তালিকায় যুক্ত হয়েছে! এবার ওপরে সেভ বাটনে ক্লিক করুন।");
+            }
+
+            resetEduForm();
+            renderAdminEduList();
+            renderEducation(true);
+        }
+
+        function editEduItem(i) {
+            const item = eduData.institutions[i];
+            document.getElementById("edit-edu-idx").value = i;
+            document.getElementById("edu-form-heading").textContent = "প্রতিষ্ঠানের তথ্য এডিট করুন";
+            document.getElementById("inp-edu-name").value = item.name;
+            document.getElementById("inp-edu-classes").value = item.classes;
+            document.getElementById("inp-edu-years").value = item.years || "";
+            document.getElementById("inp-edu-group").value = item.group || "";
+            document.getElementById("inp-edu-loc").value = item.location || "";
+            document.getElementById("inp-edu-desc").value = item.desc || "";
+            document.getElementById("inp-edu-url").value = (item.photo && item.photo.startsWith("http")) ? item.photo : "";
+            tempUploadedPhoto = (item.photo && !item.photo.startsWith("http")) ? item.photo : "";
+            document.getElementById("preview-edu-img").src = applyCacheBust(item.photo);
+            updateMaskPreview();
+        }
+
+        function moveEduItem(i, dir) {
+            const target = i + dir;
+            if (target < 0 || target >= eduData.institutions.length) return;
+            const temp = eduData.institutions[i];
+            eduData.institutions[i] = eduData.institutions[target];
+            eduData.institutions[target] = temp;
+            renderAdminEduList();
+            renderEducation(true);
+        }
+
+        function deleteEduItem(i) {
+            eduData.institutions.splice(i, 1);
+            renderAdminEduList();
+            renderEducation(true);
+            showToast("প্রতিষ্ঠান তালিকা থেকে মুছে ফেলা হয়েছে!");
+        }
+
+        function resetEduForm() {
+            document.getElementById("edit-edu-idx").value = "-1";
+            document.getElementById("edu-form-heading").textContent = "নতুন স্কুল বা কলেজ যোগ করুন";
+            ["inp-edu-name", "inp-edu-classes", "inp-edu-years", "inp-edu-group", "inp-edu-loc", "inp-edu-desc", "inp-edu-url", "inp-edu-file"].forEach(id => {
+                document.getElementById(id).value = "";
+            });
+            tempUploadedPhoto = "";
+            document.getElementById("preview-edu-img").src = "https://placehold.co/800x500/0f172a/f97316?text=School+Campus";
+            updateMaskPreview();
+        }
+
+        function renderAdminEduList() {
+            document.getElementById("edu-count-badge").textContent = eduData.institutions.length;
+            const listEl = document.getElementById("admin-edu-list");
+            if (eduData.institutions.length === 0) {
+                listEl.innerHTML = `<p class="text-slate-400 text-center py-4">কোনো প্রতিষ্ঠান যুক্ত নেই।</p>`;
+                return;
+            }
+            listEl.innerHTML = eduData.institutions.map((item, i) => `
+                <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-950 border border-white/10">
+                    <div class="flex items-center gap-3">
+                        <img src="${applyCacheBust(item.photo)}" class="w-14 h-10 rounded-lg object-cover border border-white/10">
+                        <div>
+                            <p class="font-bold text-white">${item.name}</p>
+                            <p class="text-[11px] text-orange-400 font-semibold">${item.classes} ${item.years ? `• ${item.years}` : ""}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="moveEduItem(${i}, -1)" title="ওপরে নিন" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"><i class="fa-solid fa-arrow-up"></i></button>
+                        <button onclick="moveEduItem(${i}, 1)" title="নিচে নিন" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"><i class="fa-solid fa-arrow-down"></i></button>
+                        <button onclick="editEduItem(${i})" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-400 font-bold">এডিট</button>
+                        <button onclick="deleteEduItem(${i})" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 font-bold">ডিলিট</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function populateAdmin() {
+            updateDbStatusUI(isSupabaseLive, lastDbMessage);
+            document.getElementById("inp-page-sub").value = eduData.pageSubtitle;
+            document.getElementById("inp-estat1-val").value = eduData.stat1Val;
+            document.getElementById("inp-estat1-lbl").value = eduData.stat1Lbl;
+            document.getElementById("inp-estat2-val").value = eduData.stat2Val;
+            document.getElementById("inp-estat2-lbl").value = eduData.stat2Lbl;
+            document.getElementById("inp-estat3-val").value = eduData.stat3Val;
+            document.getElementById("inp-estat3-lbl").value = eduData.stat3Lbl;
+            document.getElementById("inp-estat4-val").value = eduData.stat4Val;
+            document.getElementById("inp-estat4-lbl").value = eduData.stat4Lbl;
+            document.getElementById("inp-sbUrl").value = sbUrl;
+            document.getElementById("inp-sbKey").value = sbKey;
+            renderAdminEduList();
+        }
+
+        async function saveAllChanges() {
+            const btn = document.getElementById("btn-save-all");
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>সেভ হচ্ছে...</span>`;
+
+            try {
+                eduData.pageSubtitle = document.getElementById("inp-page-sub").value;
+                eduData.stat1Val = document.getElementById("inp-estat1-val").value;
+                eduData.stat1Lbl = document.getElementById("inp-estat1-lbl").value;
+                eduData.stat2Val = document.getElementById("inp-estat2-val").value;
+                eduData.stat2Lbl = document.getElementById("inp-estat2-lbl").value;
+                eduData.stat3Val = document.getElementById("inp-estat3-val").value;
+                eduData.stat3Lbl = document.getElementById("inp-estat3-lbl").value;
+                eduData.stat4Val = document.getElementById("inp-estat4-val").value;
+                eduData.stat4Lbl = document.getElementById("inp-estat4-lbl").value;
+
+                sbUrl = document.getElementById("inp-sbUrl").value.trim();
+                sbKey = document.getElementById("inp-sbKey").value.trim();
+                localStorage.setItem("smmgrowbd_sb_url", sbUrl);
+                localStorage.setItem("smmgrowbd_sb_key", sbKey);
+                initSupabaseClient();
+
+                const np = document.getElementById("inp-newPass").value.trim();
+                if (np) {
+                    eduData.adminPass = np;
+                    document.getElementById("inp-newPass").value = "";
+                }
+
+                renderEducation(true);
+                const res = await syncEduData();
+                closeAdminDashboard();
+                showToast(res.message, !res.ok);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        document.getElementById("admin-pass-input").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") verifyAdmin();
+        });
+
+        document.getElementById("year-span").textContent = new Date().getFullYear();
+        loadEduData();
+    </script>
+</body>
+</html>
